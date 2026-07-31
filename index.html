@@ -1,726 +1,1688 @@
 <!DOCTYPE html>
-<html lang="tet">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Despezas Diaria - Premium Tracker</title>
-    <!-- Tailwind CSS for utility-first styling -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Lucide Icons for clean, modern interfaces -->
-    <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- Chart.js for outstanding dashboard visualizations -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            background-color: #f8fafc;
-        }
-        /* Custom scrollbar */
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-        
-        .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaisEvent — Event Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --red:#A02020; --red-d:#701414; --red-l:#C03535; --red-pale:#F0A0A0;
+  --gold:#D4AA50;
+  --bg:#141416; --bg2:#1E1E22; --bg3:#28282E; --bg4:#323238;
+  --border:#38383F; --bl:#505058;
+  --txt:#F0F0F2; --txt2:#B8B8C8; --txt3:#888898;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh;font-size:14px;line-height:1.6;}
 
-        /* Security Gate Animation */
-        @keyframes unlockFade {
-            0% { opacity: 1; transform: scale(1); }
-            100% { opacity: 0; transform: scale(1.05); visibility: hidden; }
-        }
-        .unlocking { animation: unlockFade 0.6s ease-out forwards; }
-    </style>
+/* ══ LOGIN PAGE ══ */
+#pg-login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;}
+.login-wrap{background:var(--bg2);border:1px solid var(--bl);border-top:3px solid var(--red);border-radius:12px;padding:40px 36px;width:100%;max-width:400px;box-shadow:0 24px 64px rgba(0,0,0,.5);}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:6px;}
+.logo-icon{width:36px;height:36px;background:var(--red);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.logo-text{font-size:22px;font-weight:700;letter-spacing:-.02em;color:var(--txt);}
+.logo-sub{font-size:10px;color:var(--txt3);text-align:center;letter-spacing:.14em;text-transform:uppercase;margin-bottom:24px;}
+.divider{height:1px;background:var(--border);margin-bottom:22px;}
+.fl{display:flex;flex-direction:column;gap:5px;margin-bottom:14px;}
+.fl label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2);}
+.fl input{background:var(--bg3);border:1px solid var(--bl);border-radius:6px;padding:11px 14px;font-size:14px;color:var(--txt);font-family:'Inter',sans-serif;outline:none;width:100%;transition:border-color .2s;}
+.fl input:focus{border-color:var(--red-l);}
+.fl input::placeholder{color:var(--txt3);}
+#login-msg{min-height:20px;font-size:12px;text-align:center;margin-bottom:8px;}
+.login-btn{width:100%;background:var(--red);color:#fff;border:none;border-radius:6px;padding:12px;font-size:14px;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:background .18s;}
+.login-btn:hover{background:var(--red-l);}
+.login-note{font-size:11px;color:var(--txt3);text-align:center;margin-top:16px;line-height:1.8;}
+.login-note a{color:var(--red-pale);cursor:pointer;text-decoration:underline;}
+.login-note a:hover{color:var(--txt2);}
+
+/* ══ APP PAGE ══ */
+#pg-app{display:none;min-height:100vh;}
+#app-inner{display:flex;min-height:100vh;}
+
+/* ══ SIDEBAR ══ */
+#sidebar{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;left:0;bottom:0;overflow-y:auto;z-index:50;}
+#main-area{margin-left:240px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+
+.sb-brand{padding:18px 16px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.sb-logo-icon{width:30px;height:30px;background:var(--red);border-radius:6px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sb-logo-text{font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--txt);}
+.sb-logo-sub{font-size:9px;color:var(--txt3);letter-spacing:.1em;text-transform:uppercase;margin-top:1px;}
+.sb-sec{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--txt3);padding:14px 16px 5px;}
+.sb-lnk{display:flex;align-items:center;gap:9px;padding:8px 16px;cursor:pointer;font-size:13px;color:var(--txt2);border-left:2px solid transparent;transition:all .15s;user-select:none;}
+.sb-lnk:hover{color:var(--txt);background:rgba(255,255,255,.05);}
+.sb-lnk.on{color:#fff;background:rgba(160,32,32,.3);border-left-color:var(--red-l);font-weight:600;}
+.sb-ico{width:16px;height:16px;flex-shrink:0;opacity:.7;}
+.sb-lnk.on .sb-ico{opacity:1;}
+.sb-foot{margin-top:auto;padding:12px 16px;border-top:1px solid var(--border);font-size:11px;color:var(--txt3);}
+
+/* ══ TOPBAR ══ */
+.topbar{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 22px;height:52px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:40;}
+.tb-left{display:flex;align-items:center;gap:10px;}
+.tb-title{font-size:15px;font-weight:600;}
+.tb-date{font-size:12px;color:var(--txt3);}
+.user-btn{display:flex;align-items:center;gap:7px;cursor:pointer;padding:5px 10px;border-radius:5px;transition:background .15s;}
+.user-btn:hover{background:rgba(255,255,255,.06);}
+.user-av{width:27px;height:27px;border-radius:50%;background:var(--red-d);border:1px solid var(--bl);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;}
+.user-nm{font-size:12px;color:var(--txt2);}
+.umenu{position:fixed;top:50px;right:18px;background:var(--bg2);border:1px solid var(--bl);border-radius:7px;padding:5px 0;min-width:155px;z-index:999;box-shadow:0 8px 32px rgba(0,0,0,.5);display:none;}
+.umenu.on{display:block;}
+.umenu-item{padding:9px 15px;font-size:13px;color:var(--txt2);cursor:pointer;}
+.umenu-item:hover{background:rgba(255,255,255,.06);color:var(--txt);}
+.umenu-item.danger:hover{color:#FF8080;}
+
+/* ══ BUTTONS ══ */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 15px;border-radius:5px;font-size:13px;font-weight:500;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;border:none;}
+.btn-red{background:var(--red);color:#fff;} .btn-red:hover{background:var(--red-l);}
+.btn-ghost{background:transparent;color:var(--txt2);border:1px solid var(--bl);} .btn-ghost:hover{color:var(--txt);background:rgba(255,255,255,.06);}
+.btn-sm{padding:5px 11px;font-size:12px;border-radius:4px;}
+.xbtn{background:transparent;color:var(--txt3);border:1px solid var(--border);padding:3px 8px;border-radius:4px;font-size:11px;cursor:pointer;font-family:'Inter',sans-serif;transition:all .15s;}
+.xbtn:hover{color:#FF8080;border-color:var(--bl);}
+
+/* ══ PAGES ══ */
+.pg{display:none;padding:22px 26px;}
+.pg.on{display:block;}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.sec-t{font-size:18px;font-weight:700;}
+.sec-bar{width:30px;height:2px;background:var(--red);border-radius:2px;margin:4px 0 16px;}
+
+/* ══ CARDS & FORMS ══ */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:20px 22px;margin-bottom:13px;}
+.card-t{font-size:14px;font-weight:600;margin-bottom:13px;}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:13px;}
+.fg.full,.fgi.full{grid-column:1/-1;}
+.fgi{display:flex;flex-direction:column;gap:5px;}
+.fgi label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt2);}
+.fctl{background:var(--bg3);border:1px solid var(--bl);border-radius:5px;padding:9px 12px;font-size:13px;color:var(--txt);font-family:'Inter',sans-serif;outline:none;transition:border-color .18s;width:100%;}
+.fctl:focus{border-color:var(--red-l);}
+.fctl::placeholder{color:var(--txt3);}
+textarea.fctl{min-height:78px;resize:vertical;}
+select.fctl option{background:var(--bg3);}
+
+/* ══ STATS ══ */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px;}
+.sc{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:15px 17px;}
+.sc-l{font-size:10px;font-weight:700;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:6px;}
+.sc-v{font-size:25px;font-weight:700;color:var(--gold);line-height:1;}
+.sc-s{font-size:11px;color:var(--txt3);margin-top:3px;}
+
+/* ══ TABLE ══ */
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{text-align:left;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);padding:0 14px 9px;border-bottom:1px solid var(--border);}
+.tbl td{padding:10px 14px;border-bottom:1px solid rgba(255,255,255,.05);color:var(--txt);vertical-align:middle;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:hover td{background:rgba(255,255,255,.03);}
+
+/* ══ BADGES ══ */
+.bdg{display:inline-block;padding:3px 9px;border-radius:20px;font-size:10px;font-weight:600;letter-spacing:.04em;}
+.bg-g{background:rgba(20,90,40,.4);color:#7EE8A0;border:1px solid rgba(126,232,160,.2);}
+.bg-y{background:rgba(130,90,10,.4);color:#F0C860;border:1px solid rgba(240,200,96,.2);}
+.bg-b{background:rgba(20,50,100,.4);color:#80C0F0;border:1px solid rgba(128,192,240,.2);}
+.bg-r{background:rgba(100,20,20,.4);color:#F08080;border:1px solid rgba(240,128,128,.2);}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:10px;font-weight:600;background:rgba(255,255,255,.08);color:var(--txt2);border:1px solid rgba(255,255,255,.1);}
+
+/* ══ FILTER ══ */
+.fbar{display:flex;gap:9px;margin-bottom:13px;flex-wrap:wrap;}
+.fbar .fctl{flex:1;min-width:150px;}
+
+/* ══ CHECKLIST ══ */
+.ph-wrap{margin-bottom:20px;}
+.ph-hdr{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.ph-badge{background:var(--red-d);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:20px;white-space:nowrap;}
+.ph-name{font-size:13px;font-weight:600;color:var(--txt);}
+.ph-bar{flex:1;height:3px;background:var(--bg3);border-radius:2px;overflow:hidden;}
+.ph-fill{height:100%;background:var(--red);border-radius:2px;transition:width .4s;}
+.ph-pct{font-size:11px;color:var(--txt2);min-width:28px;text-align:right;font-weight:500;}
+.ck-row{display:flex;align-items:flex-start;gap:11px;padding:7px 10px;border-radius:5px;cursor:pointer;transition:background .14s;}
+.ck-row:hover{background:rgba(255,255,255,.04);}
+.ck-row input[type=checkbox]{accent-color:var(--red-l);width:15px;height:15px;margin-top:2px;cursor:pointer;flex-shrink:0;}
+.ck-lbl{font-size:13px;color:var(--txt);line-height:1.4;}
+.ck-lbl.done{text-decoration:line-through;color:var(--txt3);}
+.ck-due{font-size:11px;color:var(--red-pale);margin-top:2px;}
+.ck-note{font-size:11px;color:var(--txt3);margin-top:1px;}
+
+/* ══ BUDGET ══ */
+.bb-wrap{background:var(--bg3);border-radius:4px;height:7px;overflow:hidden;margin-top:7px;}
+.bb-fill{height:100%;border-radius:4px;background:var(--red);transition:width .5s;}
+.bb-fill.over{background:#E05050;} .bb-fill.good{background:var(--gold);}
+.brow{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.brow:last-child{border-bottom:none;}
+
+/* ══ GUEST STATS ══ */
+.gsg{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:15px;}
+.gs{background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:12px;text-align:center;}
+.gs-n{font-size:24px;font-weight:700;color:var(--gold);line-height:1;}
+.gs-l{font-size:11px;color:var(--txt3);margin-top:3px;}
+
+/* ══ RUNDOWN ══ */
+.tl{position:relative;padding-left:36px;}
+.tl::before{content:'';position:absolute;left:10px;top:0;bottom:0;width:1px;background:var(--bl);}
+.rdi{position:relative;margin-bottom:7px;display:flex;align-items:flex-start;gap:13px;padding:11px 14px;background:var(--bg2);border:1px solid var(--border);border-radius:7px;transition:border-color .15s;}
+.rdi:hover{border-color:var(--bl);}
+.rdi.now{border-color:var(--gold);background:rgba(212,170,80,.06);}
+.rd-dot{position:absolute;left:-30px;top:15px;width:9px;height:9px;border-radius:50%;background:var(--red);border:2px solid var(--bg);}
+.rdi.now .rd-dot{background:var(--gold);}
+.rd-t{font-size:17px;font-weight:700;color:var(--gold);min-width:50px;line-height:1.2;}
+.rd-b{flex:1;}
+.rd-n{font-size:13px;font-weight:600;color:var(--txt);margin-bottom:2px;}
+.rd-d{font-size:12px;color:var(--txt2);}
+.rd-dur{font-size:11px;color:var(--txt3);white-space:nowrap;align-self:center;}
+
+/* ══ NOTES ══ */
+.nc{background:var(--bg2);border:1px solid var(--border);border-left:3px solid var(--red);border-radius:7px;padding:12px 15px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;}
+.nc-cat{font-size:10px;color:var(--red-pale);text-transform:uppercase;letter-spacing:.08em;font-weight:700;margin-bottom:3px;}
+.nc-t{font-size:14px;font-weight:600;color:var(--txt);margin-bottom:4px;}
+.nc-b{font-size:13px;color:var(--txt2);line-height:1.5;}
+
+/* ══ EVENTS GRID ══ */
+.ev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:13px;margin-top:4px;}
+.ev-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:17px 19px;cursor:pointer;transition:all .18s;position:relative;overflow:hidden;}
+.ev-card:hover{border-color:var(--bl);transform:translateY(-1px);box-shadow:0 8px 24px rgba(0,0,0,.3);}
+.ev-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.ev-card.wedding::before{background:linear-gradient(90deg,#9B2020,#C8A84B);}
+.ev-card.birthday::before{background:linear-gradient(90deg,#1E6B9B,#3AADDD);}
+.ev-card.corporate::before{background:linear-gradient(90deg,#2E6B2E,#5ABB5A);}
+.ev-card.gathering::before{background:linear-gradient(90deg,#7B3A9B,#BB6ADD);}
+.ev-card.other::before{background:linear-gradient(90deg,#8B6020,#D4A040);}
+.ev-type{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:5px;}
+.ev-type.wedding{color:#E8A0A0;}.ev-type.birthday{color:#80C8F0;}.ev-type.corporate{color:#80D880;}.ev-type.gathering{color:#C880F0;}.ev-type.other{color:#E0C070;}
+.ev-name{font-size:16px;font-weight:700;color:var(--txt);margin-bottom:3px;line-height:1.2;}
+.ev-date{font-size:12px;color:var(--txt2);margin-bottom:9px;}
+.ev-meta{display:flex;gap:11px;font-size:11px;color:var(--txt3);}
+.ev-acts{display:flex;gap:6px;margin-top:13px;}
+
+/* ══ ORNAMENT ══ */
+.orn{height:2px;border-radius:2px;margin:16px 0;background:repeating-linear-gradient(90deg,var(--red) 0,var(--red) 8px,var(--bg3) 8px,var(--bg3) 12px,var(--gold) 12px,var(--gold) 16px,var(--bg3) 16px,var(--bg3) 20px);}
+
+/* ══ MODAL ══ */
+.ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:center;justify-content:center;}
+.ov.on{display:flex;}
+.modal{background:var(--bg2);border:1px solid var(--bl);border-top:3px solid var(--red);border-radius:10px;padding:24px;width:500px;max-width:92vw;max-height:88vh;overflow-y:auto;position:relative;}
+.modal-t{font-size:17px;font-weight:700;color:var(--txt);margin-bottom:17px;}
+.modal-x{position:absolute;top:13px;right:14px;background:transparent;border:none;color:var(--txt3);font-size:17px;cursor:pointer;padding:4px 6px;border-radius:3px;}
+.modal-x:hover{color:var(--txt);background:rgba(255,255,255,.08);}
+
+/* ══ EMPTY ══ */
+.empty{text-align:center;padding:36px 20px;color:var(--txt3);font-size:13px;}
+.empty-ic{font-size:30px;margin-bottom:9px;opacity:.4;}
+
+/* ══ TOAST ══ */
+#toast{position:fixed;bottom:20px;right:20px;background:var(--bg3);border:1px solid var(--red);color:var(--txt);padding:10px 17px;border-radius:6px;font-size:13px;z-index:9999;opacity:0;transition:opacity .3s;pointer-events:none;}
+
+/* ══ QR CODE ══ */
+.qr-modal { max-width: 360px; }
+.qr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+.qr-canvas-wrap {
+  background: #fff;
+  border-radius: 8px;
+  padding: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qr-guest-name {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--txt);
+  text-align: center;
+}
+.qr-guest-meta {
+  font-size: 12px;
+  color: var(--txt3);
+  text-align: center;
+  line-height: 1.6;
+}
+.qr-code-txt {
+  font-size: 10px;
+  color: var(--txt3);
+  text-align: center;
+  word-break: break-all;
+  padding: 0 8px;
+}
+.qr-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ══ MOBILE ══ */
+@media(max-width:768px){
+  #sidebar{transform:translateX(-100%);transition:transform .3s;}
+  #sidebar.open{transform:translateX(0);}
+  #main-area{margin-left:0;}
+  .topbar{padding:0 14px;}
+  .pg{padding:15px 13px;}
+  .sg{grid-template-columns:1fr 1fr;}
+  .fg{grid-template-columns:1fr;}
+  .ev-grid{grid-template-columns:1fr;}
+  .mtog{display:flex!important;}
+}
+.mtog{display:none;background:transparent;border:none;color:var(--txt);cursor:pointer;padding:4px;}
+</style>
 </head>
-<body class="text-slate-800 min-h-screen flex flex-col overflow-hidden select-none antialiased">
+<body>
 
-    <!-- SECURITY GATE (PIN SYSTEM) -->
-    <div id="security-gate" class="fixed inset-0 bg-slate-900 z-[100] flex flex-col items-center justify-center p-6 transition-all duration-500">
-        <div class="bg-white p-8 rounded-3xl shadow-2xl w-full max-w-sm text-center transform transition-transform">
-            <div class="w-16 h-16 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-sm border border-indigo-100">
-                <i data-lucide="lock" class="w-8 h-8"></i>
-            </div>
-            <h2 class="text-xl font-bold text-slate-900 tracking-tight mb-2">Aksesu Restritu</h2>
-            <p class="text-sm text-slate-500 mb-8">Favor hatama Kódigu Lisensa atu loke aplikasaun.</p>
-            
-            <div class="space-y-4">
-                <input type="password" id="pin-input" inputmode="numeric" maxlength="6"
-                       placeholder="••••••" 
-                       class="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-center text-2xl tracking-[0.5em] focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition-all font-mono">
-                
-                <button onclick="verifyPin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-medium py-3.5 rounded-xl transition-colors flex items-center justify-center space-x-2 shadow-lg shadow-slate-900/20">
-                    <span>Verifika Kódigu</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <p id="pin-error" class="text-xs text-rose-500 font-medium mt-4 hidden">Kódigu loloos. Favor koko fali.</p>
-        </div>
-        <div class="mt-8 text-slate-400 text-xs flex items-center space-x-1.5 opacity-60">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-            <span>Secured Client Architecture</span>
-        </div>
+<!-- ══════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════ -->
+<div id="pg-login">
+  <div class="login-wrap">
+    <div class="logo-row">
+      <div class="logo-icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </div>
+      <span class="logo-text">TaisEvent</span>
+    </div>
+    <div class="logo-sub">Event Management · Timor-Leste</div>
+    <div class="divider"></div>
+
+    <div class="fl">
+      <label for="inp-user">Username</label>
+      <input type="text" id="inp-user" placeholder="Masukkan username" autocomplete="username">
+    </div>
+    <div class="fl">
+      <label for="inp-pass">Password</label>
+      <input type="password" id="inp-pass" placeholder="Masukkan password" autocomplete="current-password">
     </div>
 
-    <!-- MAIN RESPONSIVE CONTAINER (Hanya terlihat setelah Unlock) -->
-    <div id="app-content" class="flex-1 flex flex-col md:flex-row h-screen overflow-hidden w-full pb-[65px] md:pb-0 max-w-[1600px] mx-auto opacity-0 transition-opacity duration-700">
-        
-        <!-- LEFT PANEL: AI CHAT INTERFACE -->
-        <div id="tab-chat" class="w-full md:w-[420px] bg-white border-r border-slate-100 flex flex-col h-full relative shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 transition-all duration-300">
-            <!-- Header -->
-            <div class="glass-panel px-6 py-4 flex items-center justify-between border-b border-slate-100 z-10 flex-shrink-0">
-                <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center shadow-sm border border-indigo-100">
-                        <i data-lucide="sparkles" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h2 class="font-semibold text-slate-900 tracking-tight">Despezas Diaria</h2>
-                        <span id="network-status" class="text-[11px] font-medium text-slate-500 flex items-center mt-0.5">
-                            <span id="status-dot" class="w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5"></span>
-                            <span id="status-text">Sistema Ativu</span>
-                        </span>
-                    </div>
-                </div>
-                <div class="flex items-center">
-                    <button onclick="toggleSettings()" class="text-slate-400 hover:text-slate-800 p-2 rounded-xl hover:bg-slate-50 transition-all" title="Konfigurasaun API">
-                        <i data-lucide="settings-2" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
+    <div id="login-msg" style="color:#FF8080;"></div>
+    <button class="login-btn" id="login-btn">Masuk</button>
 
-            <!-- Chat Area -->
-            <div id="chat-container" class="flex-1 p-6 overflow-y-auto space-y-6 flex flex-col bg-slate-50/50">
-                <!-- Chat messages injected here -->
-            </div>
-
-            <!-- Input Area -->
-            <div class="bg-white p-4 border-t border-slate-100 z-10 flex-shrink-0">
-                <div class="flex items-center bg-slate-50 border border-slate-200 rounded-2xl p-1.5 focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 transition-all shadow-sm">
-                    <input type="text" id="user-input" 
-                           placeholder="Hatama deskrisaun despeza..." 
-                           class="flex-1 px-4 py-2.5 bg-transparent focus:outline-none text-sm text-slate-800 placeholder-slate-400"
-                           onkeypress="handleKeyPress(event)">
-                    <button onclick="sendMessage()" 
-                            class="bg-slate-900 hover:bg-slate-800 text-white p-2.5 rounded-xl transition-colors flex items-center justify-center disabled:opacity-50">
-                        <i data-lucide="arrow-up" class="w-5 h-5"></i>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- RIGHT PANEL: DASHBOARD & DATA -->
-        <div class="flex-1 bg-[#f8fafc] flex flex-col h-full overflow-hidden relative">
-            <!-- Header Dashboard (Desktop) -->
-            <div class="glass-panel border-b border-slate-100 px-8 py-5 hidden md:flex items-center justify-between flex-shrink-0 z-10 sticky top-0">
-                <div>
-                    <h1 class="text-xl font-bold text-slate-900 tracking-tight">Panél Finanseiru</h1>
-                    <p class="text-xs text-slate-500 mt-1 flex items-center gap-1">
-                        <i data-lucide="check-circle" class="w-3 h-3 text-emerald-500"></i>
-                        <span>Lisensa Ofisiál Ativu</span>
-                    </p>
-                </div>
-                <div class="flex items-center space-x-3">
-                    <button onclick="lockApp()" class="flex items-center space-x-2 px-4 py-2.5 text-xs font-semibold text-slate-500 hover:text-slate-800 hover:bg-slate-100 rounded-xl transition-all border border-transparent hover:border-slate-200">
-                        <i data-lucide="lock" class="w-4 h-4"></i>
-                        <span>Xave Sistema</span>
-                    </button>
-                    <button onclick="clearData()" class="flex items-center space-x-2 px-4 py-2.5 text-xs font-semibold text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-all">
-                        <i data-lucide="trash" class="w-4 h-4"></i>
-                        <span>Hamos</span>
-                    </button>
-                    <button onclick="exportToExcel()" class="flex items-center space-x-2 px-5 py-2.5 text-xs font-medium text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-sm hover:shadow transition-all">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>Esporta Dadus</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Scrollable Content -->
-            <div class="flex-1 overflow-y-auto p-4 md:p-8 space-y-8">
-                
-                <!-- DASHBOARD TAB CONTENT -->
-                <div id="tab-dashboard" class="space-y-8 max-w-6xl mx-auto">
-                    <!-- Metric Cards -->
-                    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
-                        <div class="bg-white p-5 md:p-6 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col justify-between">
-                            <div class="flex items-center space-x-2 text-slate-500 mb-3 md:mb-4">
-                                <i data-lucide="calendar" class="w-4 h-4"></i>
-                                <span class="text-xs font-semibold uppercase tracking-wider">Ohin</span>
-                            </div>
-                            <p id="total-today" class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">$0.00</p>
-                        </div>
-                        <div class="bg-white p-5 md:p-6 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col justify-between">
-                            <div class="flex items-center space-x-2 text-indigo-500 mb-3 md:mb-4">
-                                <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
-                                <span class="text-xs font-semibold uppercase tracking-wider">Semana</span>
-                            </div>
-                            <p id="total-week" class="text-2xl md:text-3xl font-bold text-indigo-600 tracking-tight">$0.00</p>
-                        </div>
-                        <div class="bg-white p-5 md:p-6 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col justify-between">
-                            <div class="flex items-center space-x-2 text-slate-500 mb-3 md:mb-4">
-                                <i data-lucide="pie-chart" class="w-4 h-4"></i>
-                                <span class="text-xs font-semibold uppercase tracking-wider">Fulan</span>
-                            </div>
-                            <p id="total-month" class="text-2xl md:text-3xl font-bold text-slate-900 tracking-tight">$0.00</p>
-                        </div>
-                        <div class="bg-white p-5 md:p-6 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col justify-between">
-                            <div class="flex items-center space-x-2 text-rose-500 mb-3 md:mb-4">
-                                <i data-lucide="trending-up" class="w-4 h-4"></i>
-                                <span class="text-xs font-semibold uppercase tracking-wider">Foku Gastu</span>
-                            </div>
-                            <p id="top-category" class="text-sm md:text-base font-semibold text-slate-700 tracking-tight truncate">Seidauk</p>
-                        </div>
-                    </div>
-
-                    <!-- Charts Area -->
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                        <div class="bg-white p-6 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col h-[320px] lg:col-span-2">
-                            <h3 class="text-sm font-semibold text-slate-800 mb-4">Fluxu Despeza Semana Ne'e</h3>
-                            <div class="flex-1 relative w-full h-full">
-                                <canvas id="trendChart"></canvas>
-                            </div>
-                        </div>
-                        <div class="bg-white p-6 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] border border-slate-100 flex flex-col h-[320px]">
-                            <h3 class="text-sm font-semibold text-slate-800 mb-4">Proporsoens Kategoria</h3>
-                            <div class="flex-1 relative flex items-center justify-center w-full h-full">
-                                <canvas id="categoryChart"></canvas>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- TABLE TAB CONTENT -->
-                <div id="tab-table" class="space-y-4 max-w-6xl mx-auto pb-8">
-                    <!-- Mobile Actions -->
-                    <div class="flex md:hidden items-center justify-between bg-white p-4 rounded-2xl border border-slate-100 shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-                        <span class="text-sm font-semibold text-slate-800">Dadus</span>
-                        <div class="flex space-x-2">
-                            <button onclick="lockApp()" class="p-2 text-slate-500 bg-slate-50 rounded-xl">
-                                <i data-lucide="lock" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="clearData()" class="p-2 text-rose-600 bg-rose-50 rounded-xl">
-                                <i data-lucide="trash" class="w-4 h-4"></i>
-                            </button>
-                            <button onclick="exportToExcel()" class="flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold text-white bg-slate-900 rounded-xl">
-                                <i data-lucide="download" class="w-4 h-4"></i>
-                                <span>Esporta</span>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Minimalist Data Table -->
-                    <div class="bg-white border border-slate-100 rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.03)] overflow-hidden flex flex-col min-h-[400px]">
-                        <div class="overflow-x-auto">
-                            <table class="min-w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-50/50 border-b border-slate-100">
-                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Data</th>
-                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Deskrisaun</th>
-                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Kategoria</th>
-                                        <th class="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider text-right">Folin</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="transactions-table-body" class="divide-y divide-slate-50">
-                                    <!-- Dynamic rows -->
-                                </tbody>
-                            </table>
-                        </div>
-                        <div id="empty-state" class="flex-1 flex flex-col items-center justify-center p-12 text-slate-400 hidden">
-                            <div class="w-16 h-16 bg-slate-50 rounded-full flex items-center justify-center mb-4 border border-slate-100">
-                                <i data-lucide="inbox" class="w-8 h-8 text-slate-300"></i>
-                            </div>
-                            <p class="text-sm font-medium">Seidauk iha rejistu despeza.</p>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
+    <div class="login-note">
+      Default: <strong style="color:var(--txt);">admin</strong> / <strong style="color:var(--txt);">tais2024</strong><br>
+      <a id="lnk-chpwd">Ganti password</a> &nbsp;·&nbsp; <a id="lnk-reset" style="color:var(--txt3);">Reset ke default</a>
     </div>
+  </div>
+</div>
 
-    <!-- BOTTOM NAVIGATION (Mobile) -->
-    <div class="fixed bottom-0 left-0 right-0 h-[65px] bg-white/90 backdrop-blur-md border-t border-slate-100 md:hidden flex justify-around items-center z-40 px-2 pb-safe opacity-0 transition-opacity duration-700" id="mobile-nav">
-        <button id="nav-btn-chat" onclick="switchMobileTab('chat')" class="flex flex-col items-center justify-center w-16 h-12 rounded-xl text-slate-900 transition-all">
-            <i data-lucide="message-square" class="w-5 h-5 mb-1 transition-transform"></i>
-            <span class="text-[10px] font-medium">Asistente</span>
-        </button>
-        <button id="nav-btn-dashboard" onclick="switchMobileTab('dashboard')" class="flex flex-col items-center justify-center w-16 h-12 rounded-xl text-slate-400 transition-all">
-            <i data-lucide="layout-dashboard" class="w-5 h-5 mb-1 transition-transform"></i>
-            <span class="text-[10px] font-medium">Vizaun</span>
-        </button>
-        <button id="nav-btn-table" onclick="switchMobileTab('table')" class="flex flex-col items-center justify-center w-16 h-12 rounded-xl text-slate-400 transition-all">
-            <i data-lucide="wallet" class="w-5 h-5 mb-1 transition-transform"></i>
-            <span class="text-[10px] font-medium">Dadus</span>
-        </button>
+<!-- ══════════════════════════════════════
+     APP PAGE
+══════════════════════════════════════ -->
+<div id="pg-app" style="display:none;">
+<div id="app-inner">
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo-icon">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
     </div>
-
-    <!-- SETTINGS MODAL -->
-    <div id="settings-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm hidden items-center justify-center z-50 p-4 transition-opacity">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-100 transform transition-transform scale-95">
-            <div class="flex items-center justify-between mb-5">
-                <h3 class="text-base font-semibold text-slate-900 flex items-center space-x-2">
-                    <i data-lucide="cpu" class="w-5 h-5 text-indigo-500"></i>
-                    <span>Motor AI (API Key)</span>
-                </h3>
-                <button onclick="toggleSettings()" class="text-slate-400 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-50 transition-colors">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-            <p class="text-sm text-slate-500 mb-5 leading-relaxed">
-                Hatama ita-boot nia Google Gemini API Key hodi ativa prosesamentu natural. Dadus ne'e rai lokál de'it iha dispuzitivu.
-            </p>
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">GEMINI API KEY</label>
-                    <input type="password" id="api-key-input" 
-                           placeholder="AIzaSy..." 
-                           class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all font-mono">
-                </div>
-                <div class="flex justify-end space-x-2 pt-2">
-                    <button onclick="toggleSettings()" class="px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 rounded-xl transition-colors">
-                        Kansela
-                    </button>
-                    <button onclick="saveApiKey()" class="px-4 py-2.5 text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-sm transition-all">
-                        Ativa API
-                    </button>
-                </div>
-            </div>
-        </div>
+    <div>
+      <div class="sb-logo-text">TaisEvent</div>
+      <div class="sb-logo-sub">Event Management</div>
     </div>
+  </div>
 
-    <!-- CUSTOM TOAST -->
-    <div id="custom-toast" class="fixed bottom-[85px] md:bottom-8 left-1/2 -translate-x-1/2 bg-slate-900/95 backdrop-blur text-white px-5 py-3 rounded-full shadow-2xl text-sm font-medium hidden items-center space-x-2 transform transition-all z-50">
-        <i data-lucide="info" class="w-4 h-4 text-indigo-300"></i>
-        <span id="toast-message">Notifikasaun</span>
+  <div class="sb-sec">Navigasi</div>
+  <div class="sb-lnk on" data-pg="home">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+    Semua Event
+  </div>
+
+  <div class="sb-sec" id="sb-ev-sec" style="display:none;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Event Aktif</div>
+  <div class="sb-lnk" data-pg="dashboard" id="sb-dashboard" style="display:none;">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+    Dashboard
+  </div>
+  <div class="sb-lnk" data-pg="checklist" id="sb-checklist" style="display:none;">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+    Checklist
+  </div>
+  <div class="sb-lnk" data-pg="vendors" id="sb-vendors" style="display:none;">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+    Vendor
+  </div>
+  <div class="sb-lnk" data-pg="budget" id="sb-budget" style="display:none;">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+    Budget
+  </div>
+  <div class="sb-lnk" data-pg="guests" id="sb-guests" style="display:none;">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><circle cx="16" cy="5" r="3"/></svg>
+    Tamu
+  </div>
+  <div class="sb-lnk" data-pg="rundown" id="sb-rundown" style="display:none;">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Rundown
+  </div>
+  <div class="sb-lnk" data-pg="notes" id="sb-notes" style="display:none;">
+    <svg class="sb-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    Catatan
+  </div>
+  <div class="sb-foot">
+    TaisEvent v2.1 · Dili, TL<br>
+    <span onclick="resetAllData()" style="color:var(--red-pale);cursor:pointer;font-size:10px;text-decoration:underline;">Reset semua data event</span>
+  </div>
+</nav>
+
+<!-- MAIN AREA -->
+<div id="main-area">
+  <div class="topbar">
+    <div class="tb-left">
+      <button class="mtog" id="mtog"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+      <span class="tb-title" id="tb-title">Semua Event</span>
     </div>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <span class="tb-date" id="tb-date"></span>
+      <div class="user-btn" id="user-btn">
+        <div class="user-av" id="user-av">A</div>
+        <span class="user-nm" id="user-nm">admin</span>
+        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+    </div>
+  </div>
 
-    <!-- JAVASCRIPT SYSTEM LOGIC -->
-    <script>
-        // ==========================================
-        // SISTEMA DE SEGURANÇA (SECURITY SYSTEM)
-        // ==========================================
-        
-        // Base64 Encoded PIN. Default "889900" is "ODg5OTAw"
-        // To change PIN: open browser console, type btoa("YOUR_NEW_PIN"), copy the result here.
-        const ENCODED_MASTER_PIN = "ODg5OTAw"; 
-        
-        function checkSecurityStatus() {
-            const isLicensed = localStorage.getItem('app_license_valid') === 'true';
-            if (isLicensed) {
-                unlockInterface(false); // Unlock without animation if already saved
-            } else {
-                // Stay locked
-                lucide.createIcons();
-            }
+  <div class="umenu" id="umenu">
+    <div class="umenu-item" id="um-chpwd">🔑 Ganti Password</div>
+    <div class="umenu-item danger" id="um-logout">⎋ Keluar</div>
+  </div>
+
+  <!-- HOME -->
+  <div class="pg on" id="pg-home">
+    <div class="sec-hd">
+      <div><div class="sec-t">Semua Event</div><div class="sec-bar"></div></div>
+      <button class="btn btn-red" id="btn-new-event">+ Buat Event Baru</button>
+    </div>
+    <div class="sg">
+      <div class="sc"><div class="sc-l">Total Event</div><div class="sc-v" id="hs-total">0</div><div class="sc-s">semua waktu</div></div>
+      <div class="sc"><div class="sc-l">Bulan Ini</div><div class="sc-v" id="hs-month">0</div><div class="sc-s">event aktif</div></div>
+      <div class="sc"><div class="sc-l">Akan Datang</div><div class="sc-v" id="hs-upcoming">0</div><div class="sc-s">belum berlangsung</div></div>
+      <div class="sc"><div class="sc-l">Selesai</div><div class="sc-v" id="hs-done">0</div><div class="sc-s">sudah berlalu</div></div>
+    </div>
+    <div class="fbar">
+      <input class="fctl" type="text" id="ev-search" placeholder="Cari nama event / klien...">
+      <select class="fctl" id="ev-type-f" style="width:155px;">
+        <option value="">Semua Tipe</option>
+        <option value="wedding">💍 Pernikahan</option>
+        <option value="birthday">🎂 Ulang Tahun</option>
+        <option value="corporate">🏢 Korporat</option>
+        <option value="gathering">🎉 Gathering</option>
+        <option value="other">📋 Lainnya</option>
+      </select>
+      <select class="fctl" id="ev-sort" style="width:145px;">
+        <option value="date-asc">Tanggal ↑</option>
+        <option value="date-desc">Tanggal ↓</option>
+        <option value="name">Nama A–Z</option>
+      </select>
+    </div>
+    <div class="ev-grid" id="ev-grid"></div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="pg" id="pg-dashboard"><div id="dash-wrap"></div></div>
+
+  <!-- CHECKLIST -->
+  <div class="pg" id="pg-checklist">
+    <div class="sec-hd">
+      <div><div class="sec-t">Checklist</div><div class="sec-bar"></div></div>
+      <button class="btn btn-red btn-sm" id="btn-add-task">+ Tambah Tugas</button>
+    </div>
+    <div id="ck-wrap"></div>
+  </div>
+
+  <!-- VENDORS -->
+  <div class="pg" id="pg-vendors">
+    <div class="sec-hd">
+      <div><div class="sec-t">Vendor</div><div class="sec-bar"></div></div>
+      <button class="btn btn-red btn-sm" id="btn-add-vendor">+ Tambah Vendor</button>
+    </div>
+    <div class="fbar">
+      <input class="fctl" type="text" id="vn-search" placeholder="Cari vendor...">
+      <select class="fctl" id="vn-status-f" style="width:145px;">
+        <option value="">Semua Status</option>
+        <option value="confirmed">Konfirmasi</option>
+        <option value="pending">Pending</option>
+        <option value="contacted">Dihubungi</option>
+      </select>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="tbl"><thead><tr><th>Vendor</th><th>Kategori</th><th>Kontak</th><th>Harga</th><th>Status</th><th></th></tr></thead>
+      <tbody id="vn-tbody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- BUDGET -->
+  <div class="pg" id="pg-budget">
+    <div class="sec-hd">
+      <div><div class="sec-t">Budget & Biaya</div><div class="sec-bar"></div></div>
+      <button class="btn btn-red btn-sm" id="btn-add-budget">+ Catat Pengeluaran</button>
+    </div>
+    <div class="sg" style="grid-template-columns:repeat(3,1fr);">
+      <div class="sc"><div class="sc-l">Total Budget</div><div class="sc-v" id="b-total">$0</div></div>
+      <div class="sc"><div class="sc-l">Dikeluarkan</div><div class="sc-v" id="b-spent">$0</div></div>
+      <div class="sc"><div class="sc-l">Sisa</div><div class="sc-v" id="b-left">$0</div></div>
+    </div>
+    <div class="card" style="margin-top:2px;">
+      <div style="display:flex;justify-content:space-between;margin-bottom:5px;"><span style="font-size:12px;color:var(--txt3);">Penggunaan anggaran</span><span style="font-size:13px;font-weight:700;color:var(--gold);" id="b-pct">0%</span></div>
+      <div class="bb-wrap"><div class="bb-fill" id="b-bar" style="width:0%"></div></div>
+    </div>
+    <div class="card"><div class="card-t">Rincian Pengeluaran</div><div id="b-list"></div></div>
+  </div>
+
+  <!-- GUESTS -->
+  <div class="pg" id="pg-guests">
+    <div class="sec-hd">
+      <div><div class="sec-t">Daftar Tamu</div><div class="sec-bar"></div></div>
+      <div style="display:flex;gap:7px;">
+        <button class="btn btn-ghost btn-sm" id="btn-print-qr">🖨 Cetak Semua QR</button>
+        <button class="btn btn-red btn-sm" id="btn-add-guest">+ Tambah Tamu</button>
+      </div>
+    </div>
+    <div class="gsg">
+      <div class="gs"><div class="gs-n" id="g-total">0</div><div class="gs-l">Total Diundang</div></div>
+      <div class="gs"><div class="gs-n" id="g-conf">0</div><div class="gs-l">Konfirmasi Hadir</div></div>
+      <div class="gs"><div class="gs-n" id="g-pend">0</div><div class="gs-l">Belum Konfirmasi</div></div>
+    </div>
+    <div class="fbar">
+      <input class="fctl" type="text" id="gs-search" placeholder="Cari nama tamu...">
+      <select class="fctl" id="gs-status-f" style="width:145px;">
+        <option value="">Semua Status</option>
+        <option value="confirmed">Hadir</option>
+        <option value="pending">Pending</option>
+        <option value="declined">Tidak Hadir</option>
+      </select>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden;">
+      <table class="tbl"><thead><tr><th>Nama</th><th>Kelompok</th><th>Kontak</th><th>Orang</th><th>Status</th><th>QR</th><th></th></tr></thead>
+      <tbody id="gs-tbody"></tbody></table>
+    </div>
+  </div>
+
+  <!-- RUNDOWN -->
+  <div class="pg" id="pg-rundown">
+    <div class="sec-hd">
+      <div><div class="sec-t">Rundown Acara</div><div class="sec-bar"></div></div>
+      <div style="display:flex;gap:7px;">
+        <button class="btn btn-ghost btn-sm" id="btn-print">🖨 Cetak</button>
+        <button class="btn btn-red btn-sm" id="btn-add-rundown">+ Tambah Sesi</button>
+      </div>
+    </div>
+    <div style="padding:9px 13px;background:rgba(212,170,80,.08);border:1px solid rgba(212,170,80,.2);border-radius:6px;font-size:12px;color:var(--gold);margin-bottom:13px;">Sesi berwarna emas sedang berlangsung saat ini.</div>
+    <div class="tl" id="rd-wrap"></div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="pg" id="pg-notes">
+    <div class="sec-hd">
+      <div><div class="sec-t">Catatan Penting</div><div class="sec-bar"></div></div>
+      <button class="btn btn-red btn-sm" id="btn-add-note">+ Tambah Catatan</button>
+    </div>
+    <div id="notes-wrap"></div>
+  </div>
+</div><!-- main-area -->
+</div><!-- app-inner -->
+</div><!-- pg-app -->
+
+<!-- ══════════════════════════════════════
+     MODALS
+══════════════════════════════════════ -->
+<div class="ov" id="ov-event"><div class="modal" style="max-width:540px;">
+  <div class="modal-t" id="ev-modal-t">Buat Event Baru</div>
+  <button class="modal-x" data-close="ov-event">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fg">
+      <div class="fgi full"><label>Nama Event / Klien</label><input class="fctl" id="ne-name" type="text" placeholder="cth: Pernikahan João & Maria"></div>
+      <div class="fgi"><label>Tipe Acara</label><select class="fctl" id="ne-type"><option value="wedding">💍 Pernikahan</option><option value="birthday">🎂 Ulang Tahun</option><option value="corporate">🏢 Korporat / Seminar</option><option value="gathering">🎉 Gathering / Reuni</option><option value="other">📋 Lainnya</option></select></div>
+      <div class="fgi"><label>Tanggal Acara</label><input class="fctl" id="ne-date" type="date"></div>
+      <div class="fgi"><label>Waktu Mulai</label><input class="fctl" id="ne-time" type="time" value="10:00"></div>
+      <div class="fgi"><label>Lokasi / Venue</label><input class="fctl" id="ne-venue" type="text" placeholder="cth: Hotel Timor, Dili"></div>
+      <div class="fgi"><label>Estimasi Tamu</label><input class="fctl" id="ne-guests" type="number" placeholder="200"></div>
+      <div class="fgi"><label>Total Budget (USD)</label><input class="fctl" id="ne-budget" type="number" placeholder="3000"></div>
+      <div class="fgi"><label>Nama Klien / PIC</label><input class="fctl" id="ne-client" type="text" placeholder="cth: João da Silva"></div>
+      <div class="fgi"><label>Kontak Klien</label><input class="fctl" id="ne-contact" type="text" placeholder="+670 ..."></div>
+      <div class="fgi full"><label>Catatan Khusus</label><textarea class="fctl" id="ne-notes" placeholder="Tema, permintaan khusus, tradisi adat..."></textarea></div>
+    </div>
+    <input type="hidden" id="ne-edit-id">
+    <button class="btn btn-red" id="ne-save-btn" style="margin-top:4px;">Simpan Event</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-task"><div class="modal">
+  <div class="modal-t">Tambah Tugas</div>
+  <button class="modal-x" data-close="ov-task">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fgi"><label>Nama Tugas</label><input class="fctl" id="t-name" type="text" placeholder="cth: Book fotografer"></div>
+    <div class="fg">
+      <div class="fgi"><label>Fase</label><select class="fctl" id="t-phase"><option value="0">Jauh Sebelum</option><option value="1">Beberapa Bulan</option><option value="2">Sebulan Sebelum</option><option value="3">Seminggu Sebelum</option><option value="4">Hari H</option></select></div>
+      <div class="fgi"><label>Batas Waktu</label><input class="fctl" id="t-due" type="text" placeholder="cth: 3 bulan sebelum"></div>
+    </div>
+    <div class="fgi"><label>Catatan</label><input class="fctl" id="t-note" type="text" placeholder="Detail tambahan..."></div>
+    <button class="btn btn-red" id="t-save" style="margin-top:4px;">Simpan Tugas</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-vendor"><div class="modal">
+  <div class="modal-t">Tambah Vendor</div>
+  <button class="modal-x" data-close="ov-vendor">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fgi"><label>Nama Vendor</label><input class="fctl" id="v-name" type="text" placeholder="cth: Studio Foto Dili"></div>
+    <div class="fg">
+      <div class="fgi"><label>Kategori</label><select class="fctl" id="v-cat"><option>Katering</option><option>Fotografer</option><option>Videografer</option><option>Dekorasi</option><option>Busana</option><option>Musik / Band</option><option>Venue</option><option>Transportasi</option><option>MUA</option><option>Percetakan</option><option>Florist</option><option>Sound System</option><option>Lainnya</option></select></div>
+      <div class="fgi"><label>Status</label><select class="fctl" id="v-status"><option value="contacted">Dihubungi</option><option value="pending">Pending</option><option value="confirmed">Konfirmasi</option></select></div>
+      <div class="fgi"><label>Kontak</label><input class="fctl" id="v-contact" type="text" placeholder="+670 ..."></div>
+      <div class="fgi"><label>Harga (USD)</label><input class="fctl" id="v-price" type="number" placeholder="0"></div>
+    </div>
+    <div class="fgi"><label>Catatan</label><textarea class="fctl" id="v-notes" placeholder="Detail kontrak..."></textarea></div>
+    <button class="btn btn-red" id="v-save" style="margin-top:4px;">Simpan Vendor</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-budget"><div class="modal">
+  <div class="modal-t">Catat Pengeluaran</div>
+  <button class="modal-x" data-close="ov-budget">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fgi"><label>Deskripsi</label><input class="fctl" id="bd-desc" type="text" placeholder="cth: DP Katering 50%"></div>
+    <div class="fg">
+      <div class="fgi"><label>Kategori</label><select class="fctl" id="bd-cat"><option>Katering</option><option>Venue</option><option>Fotografer</option><option>Dekorasi</option><option>Busana</option><option>Undangan</option><option>Musik</option><option>Transport</option><option>Lainnya</option></select></div>
+      <div class="fgi"><label>Jumlah (USD)</label><input class="fctl" id="bd-amt" type="number" placeholder="0"></div>
+      <div class="fgi"><label>Tanggal</label><input class="fctl" id="bd-date" type="date"></div>
+      <div class="fgi"><label>Tipe</label><select class="fctl" id="bd-type"><option value="actual">Sudah Dibayar</option><option value="estimate">Estimasi</option></select></div>
+    </div>
+    <button class="btn btn-red" id="bd-save" style="margin-top:4px;">Simpan</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-guest"><div class="modal">
+  <div class="modal-t">Tambah Tamu</div>
+  <button class="modal-x" data-close="ov-guest">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fgi"><label>Nama Tamu / Keluarga</label><input class="fctl" id="g-name" type="text" placeholder="cth: Keluarga Soares"></div>
+    <div class="fg">
+      <div class="fgi"><label>Kelompok / Pihak</label><input class="fctl" id="g-side" type="text" placeholder="cth: Pihak Pengantin Pria"></div>
+      <div class="fgi"><label>Jumlah Orang</label><input class="fctl" id="g-count" type="number" value="1" min="1"></div>
+      <div class="fgi"><label>Kontak</label><input class="fctl" id="g-contact" type="text" placeholder="+670 ..."></div>
+      <div class="fgi"><label>Status</label><select class="fctl" id="g-status"><option value="pending">Belum Konfirmasi</option><option value="confirmed">Hadir</option><option value="declined">Tidak Hadir</option></select></div>
+    </div>
+    <div class="fgi"><label>Catatan</label><input class="fctl" id="g-note" type="text" placeholder="Alergi, kebutuhan khusus..."></div>
+    <button class="btn btn-red" id="g-save" style="margin-top:4px;">Simpan Tamu</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-rundown"><div class="modal">
+  <div class="modal-t">Tambah Sesi Rundown</div>
+  <button class="modal-x" data-close="ov-rundown">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fg">
+      <div class="fgi"><label>Waktu Mulai</label><input class="fctl" id="r-time" type="time" value="08:00"></div>
+      <div class="fgi"><label>Durasi (menit)</label><input class="fctl" id="r-dur" type="number" placeholder="30"></div>
+      <div class="fgi full"><label>Nama Sesi</label><input class="fctl" id="r-name" type="text" placeholder="cth: Sambutan & Pembukaan MC"></div>
+      <div class="fgi full"><label>Detail / PIC</label><input class="fctl" id="r-detail" type="text" placeholder="cth: MC buka acara, musik mulai"></div>
+    </div>
+    <button class="btn btn-red" id="r-save" style="margin-top:4px;">Simpan Sesi</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-note"><div class="modal">
+  <div class="modal-t">Tambah Catatan</div>
+  <button class="modal-x" data-close="ov-note">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fgi"><label>Judul</label><input class="fctl" id="n-title" type="text" placeholder="cth: Kontak Darurat Venue"></div>
+    <div class="fgi"><label>Isi Catatan</label><textarea class="fctl" id="n-text" style="min-height:100px;" placeholder="Tulis catatan di sini..."></textarea></div>
+    <div class="fgi"><label>Kategori</label><select class="fctl" id="n-cat"><option>Kontak Penting</option><option>Instruksi Vendor</option><option>Permintaan Klien</option><option>Logistik</option><option>Lainnya</option></select></div>
+    <button class="btn btn-red" id="n-save" style="margin-top:4px;">Simpan Catatan</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-chpwd"><div class="modal" style="max-width:380px;">
+  <div class="modal-t">Ganti Kredensial</div>
+  <button class="modal-x" data-close="ov-chpwd">✕</button>
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="fgi"><label>Username Baru</label><input class="fctl" id="cp-user" type="text"></div>
+    <div class="fgi"><label>Password Baru</label><input class="fctl" id="cp-pass" type="password" placeholder="Min. 4 karakter"></div>
+    <div class="fgi"><label>Konfirmasi Password</label><input class="fctl" id="cp-pass2" type="password" placeholder="Ulangi password baru"></div>
+    <div id="cp-err" style="color:#FF8080;font-size:12px;min-height:16px;"></div>
+    <button class="btn btn-red" id="cp-save" style="margin-top:4px;">Simpan Kredensial</button>
+  </div>
+</div></div>
+
+<div class="ov" id="ov-qr"><div class="modal qr-modal">
+  <div class="modal-t" id="qr-modal-title">QR Code Tamu</div>
+  <button class="modal-x" data-close="ov-qr">✕</button>
+  <div class="qr-box">
+    <div class="qr-canvas-wrap"><div id="qr-canvas"></div></div>
+    <div class="qr-guest-name" id="qr-name"></div>
+    <div class="qr-guest-meta" id="qr-meta"></div>
+    <div class="qr-code-txt" id="qr-txt"></div>
+    <div class="qr-actions">
+      <button class="btn btn-red btn-sm" onclick="downloadQR()">⬇ Download QR</button>
+      <button class="btn btn-ghost btn-sm" onclick="printSingleQR()">🖨 Cetak</button>
+    </div>
+  </div>
+</div></div>
+
+<div id="toast"></div>
+
+<script>
+// ═══════════════════════════════
+// UTILS
+// ═══════════════════════════════
+const $ = id => document.getElementById(id);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const fmt$ = n => '$' + (parseFloat(n)||0).toLocaleString('en-US');
+function fmtDate(d){
+  if(!d) return '';
+  const dt = new Date(d+'T00:00:00');
+  if(isNaN(dt)) return d;
+  return dt.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+}
+function fmtDateLong(d){
+  if(!d) return '';
+  const dt = new Date(d+'T00:00:00');
+  if(isNaN(dt)) return d;
+  return dt.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+}
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.style.opacity='1';
+  clearTimeout(el._t); el._t=setTimeout(()=>el.style.opacity='0',2500);
+}
+
+// ═══════════════════════════════
+// DATA
+// ═══════════════════════════════
+const DB_KEY='te_v4', AUTH_KEY='te_auth', SESS_KEY='te_sess';
+function loadDB(){try{const r=localStorage.getItem(DB_KEY);if(r)return JSON.parse(r);}catch(e){}return{events:[]};}
+function saveDB(){localStorage.setItem(DB_KEY,JSON.stringify(db));}
+let db=loadDB(), curId=null;
+function curEv(){return db.events.find(e=>e.id===curId);}
+
+// ═══════════════════════════════
+// AUTH
+// ═══════════════════════════════
+function getCreds(){
+  try{const r=localStorage.getItem(AUTH_KEY);if(r){const p=JSON.parse(r);if(p&&p.u&&p.p)return p;}}catch(e){}
+  return{u:'admin',p:'tais2024'};
+}
+function isLoggedIn(){return sessionStorage.getItem(SESS_KEY)==='1';}
+
+// ═══════════════════════════════
+// MIGRATION — fix old events missing fields
+// ═══════════════════════════════
+function resetAllData(){
+  if(!confirm('Reset SEMUA data event? Credentials login tetap tersimpan. Aksi ini tidak bisa dibatalkan.'))return;
+  db={events:[]};
+  saveDB();
+  curId=null;
+  hideEventMenu();
+  showPg('home');
+  toast('Data event direset. Silakan buat event baru.');
+}
+
+function migrateDB(){
+  const MIN_T={wedding:20,birthday:12,corporate:12,gathering:10,other:6};
+  const MIN_R={wedding:15,birthday:8, corporate:8, gathering:6, other:4};
+  let changed=false;
+  db.events.forEach(ev=>{
+    const type=ev.type||'other';
+    // Force replace if tasks missing or fewer than expected
+    if(!ev.tasks || ev.tasks.length < (MIN_T[type]||5)){
+      ev.tasks=defTasks(type); changed=true;
+    }
+    // Force replace if rundown missing or fewer than expected
+    if(!ev.rundown || ev.rundown.length < (MIN_R[type]||3)){
+      ev.rundown=defRundown(type); changed=true;
+    } else {
+      ev.rundown.forEach(r=>{
+        if(r.duration!==undefined && r.dur===undefined){
+          r.dur=r.duration; delete r.duration; changed=true;
         }
+      });
+    }
+    if(!ev.vendors)   {ev.vendors=[];   changed=true;}
+    if(!ev.budget)    {ev.budget=[];    changed=true;}
+    if(!ev.guests)    {ev.guests=[];    changed=true;}
+    if(!ev.notesList) {ev.notesList=[]; changed=true;}
+  });
+  if(changed) saveDB();
+}
 
-        function verifyPin() {
-            const input = document.getElementById('pin-input').value;
-            const errorText = document.getElementById('pin-error');
-            
-            // Encode input and compare with hash
-            if (btoa(input) === ENCODED_MASTER_PIN) {
-                localStorage.setItem('app_license_valid', 'true');
-                errorText.classList.add('hidden');
-                unlockInterface(true);
-            } else {
-                errorText.classList.remove('hidden');
-                document.getElementById('pin-input').value = '';
-                // Shake animation for error
-                const gate = document.getElementById('security-gate').firstElementChild;
-                gate.classList.add('translate-x-2');
-                setTimeout(() => gate.classList.remove('translate-x-2', 'translate-x-[-8px]'), 100);
-                setTimeout(() => gate.classList.add('translate-x-[-8px]'), 50);
-            }
-        }
+function doLogin(){
+  const u=($('inp-user').value||'').trim();
+  const p=($('inp-pass').value||'');
+  const msg=$('login-msg');
+  msg.style.color='#FF8080';
+  if(!u||!p){msg.textContent='Username dan password wajib diisi.';return;}
+  const c=getCreds();
+  if(u===c.u && p===c.p){
+    sessionStorage.setItem(SESS_KEY,'1');
+    migrateDB();
+    showApp(c.u);
+  } else {
+    msg.textContent='Username atau password salah. Coba lagi.';
+    $('inp-pass').value='';
+    $('inp-pass').focus();
+  }
+}
 
-        function unlockInterface(animate) {
-            const gate = document.getElementById('security-gate');
-            const content = document.getElementById('app-content');
-            const nav = document.getElementById('mobile-nav');
+function showApp(username){
+  $('pg-login').style.display='none';
+  $('pg-app').style.display='block';
+  $('user-av').textContent=(username||'A').charAt(0).toUpperCase();
+  $('user-nm').textContent=username||'admin';
+  renderHome();
+}
 
-            if (animate) {
-                gate.classList.add('unlocking');
-                setTimeout(() => {
-                    gate.style.display = 'none';
-                    content.classList.remove('opacity-0');
-                    nav.classList.remove('opacity-0');
-                    initApp();
-                }, 600);
-            } else {
-                gate.style.display = 'none';
-                content.classList.remove('opacity-0');
-                nav.classList.remove('opacity-0');
-                initApp();
-            }
-        }
+function doLogout(){
+  if(!confirm('Yakin ingin keluar?'))return;
+  sessionStorage.removeItem(SESS_KEY);
+  $('pg-app').style.display='none';
+  $('pg-login').style.display='flex';
+  $('inp-user').value=''; $('inp-pass').value='';
+  $('login-msg').textContent='';
+  curId=null;
+  hideEventMenu();
+}
 
-        function lockApp() {
-            if(confirm("Taka aplikasaun? Ita presiza hatama fali Kódigu Lisensa atu asesu.")){
-                localStorage.removeItem('app_license_valid');
-                window.location.reload();
-            }
-        }
+function resetAuth(){
+  if(!confirm('Reset username & password ke default (admin / tais2024)?'))return;
+  localStorage.removeItem(AUTH_KEY);
+  $('login-msg').style.color='#7EE8A0';
+  $('login-msg').textContent='Reset berhasil. Silakan login dengan admin / tais2024';
+  $('inp-user').value='admin';
+  $('inp-pass').value='';
+  $('inp-pass').focus();
+}
 
-        // ==========================================
-        // APLIKASI UTAMA
-        // ==========================================
+function saveCreds(){
+  const u=($('cp-user').value||'').trim();
+  const p=($('cp-pass').value||'');
+  const p2=($('cp-pass2').value||'');
+  const err=$('cp-err');
+  if(!u){err.textContent='Username tidak boleh kosong.';return;}
+  if(p.length<4){err.textContent='Password minimal 4 karakter.';return;}
+  if(p!==p2){err.textContent='Konfirmasi password tidak cocok.';return;}
+  localStorage.setItem(AUTH_KEY,JSON.stringify({u,p}));
+  $('user-av').textContent=u.charAt(0).toUpperCase();
+  $('user-nm').textContent=u;
+  closeOv('ov-chpwd');
+  toast('Kredensial berhasil diperbarui!');
+}
 
-        const apiKey = ""; 
-        let state = { messages: [], transactions: [], apiKey: localStorage.getItem('custom_gemini_api_key') || apiKey, isOnline: navigator.onLine, currentMobileTab: 'chat' };
-        let trendChartInstance = null; let categoryChartInstance = null;
+// ═══════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════
+const pgTitles={home:'Semua Event',dashboard:'Dashboard Event',checklist:'Checklist',vendors:'Vendor',budget:'Budget',guests:'Tamu',rundown:'Rundown',notes:'Catatan'};
+const evPages=['dashboard','checklist','vendors','budget','guests','rundown','notes'];
 
-        // Listen for enter key on PIN input
-        document.getElementById('pin-input').addEventListener('keypress', function(e) {
-            if (e.key === 'Enter') verifyPin();
+function showPg(id){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.sb-lnk').forEach(n=>n.classList.remove('on'));
+  const pg=$('pg-'+id); if(pg) pg.classList.add('on');
+  document.querySelectorAll('.sb-lnk').forEach(n=>{if(n.dataset.pg===id)n.classList.add('on');});
+  $('tb-title').textContent=pgTitles[id]||id;
+  const renders={home:renderHome,dashboard:renderDash,checklist:renderCk,vendors:renderVn,budget:renderBd,guests:renderGs,rundown:renderRd,notes:renderNts};
+  if(renders[id]) renders[id]();
+  if(window.innerWidth<768) document.getElementById('sidebar').classList.remove('open');
+}
+
+function openEvent(id){
+  curId=id;
+  migrateDB();
+  evPages.forEach(p=>{$('sb-'+p).style.display='flex';});
+  $('sb-ev-sec').style.display='block';
+  const ev=curEv();
+  if(ev) $('sb-ev-sec').textContent=(EMOJIS[ev.type]||'📋')+' '+(ev.name.substring(0,16))+(ev.name.length>16?'…':'');
+  showPg('dashboard');
+}
+
+function backHome(){
+  curId=null; hideEventMenu(); showPg('home');
+}
+
+function hideEventMenu(){
+  evPages.forEach(p=>{$('sb-'+p).style.display='none';});
+  $('sb-ev-sec').style.display='none';
+}
+
+// ═══════════════════════════════
+// MODALS
+// ═══════════════════════════════
+function openOv(id){$('#'+id,document)||($(''+id))&&$(''+id).classList.add('on');document.getElementById(id).classList.add('on');}
+function closeOv(id){document.getElementById(id).classList.remove('on');}
+document.querySelectorAll('.ov').forEach(ov=>{
+  ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on');});
+});
+document.querySelectorAll('.modal-x').forEach(btn=>{
+  btn.addEventListener('click',()=>closeOv(btn.dataset.close));
+});
+
+// ═══════════════════════════════
+// EVENT TYPES
+// ═══════════════════════════════
+const LABELS={wedding:'Pernikahan',birthday:'Ulang Tahun',corporate:'Korporat',gathering:'Gathering',other:'Lainnya'};
+const EMOJIS={wedding:'💍',birthday:'🎂',corporate:'🏢',gathering:'🎉',other:'📋'};
+
+function defTasks(type){
+  const p=(ph,name,due,note='')=>({id:uid(),phase:ph,name,done:false,due,note});
+  const sets={
+    wedding:[
+      // FASE 0 — 6-12 bulan sebelum
+      p(0,'Tentukan & konfirmasi tanggal pernikahan','12 bulan sebelum'),
+      p(0,'Buat anggaran pernikahan keseluruhan','12 bulan sebelum'),
+      p(0,'Selesaikan proses Barlaque dengan keluarga','9–12 bulan sebelum','Koordinasi dengan tetua adat kedua keluarga'),
+      p(0,'Book venue resepsi','9–12 bulan sebelum','Cek kapasitas, ketersediaan tanggal, dan deposit'),
+      p(0,'Book fotografer pernikahan','9–12 bulan sebelum','Minta portofolio dan tanda tangani kontrak'),
+      p(0,'Book videografer pernikahan','9–12 bulan sebelum','Diskusikan konsep video & highlight'),
+      p(0,'Book katering','8–10 bulan sebelum','Minta food tasting sebelum konfirmasi final'),
+      p(0,'Tentukan tema & warna pernikahan','8 bulan sebelum'),
+      p(0,'Book gedung / lokasi akad & misa kawin','8–9 bulan sebelum','Konfirmasi dengan gereja/kantor KUA'),
+      p(0,'Cari & book dekorator','7–8 bulan sebelum'),
+      // FASE 1 — 3-6 bulan sebelum
+      p(1,'Cetak & kirim undangan pernikahan','3–4 bulan sebelum'),
+      p(1,'Fitting gaun pengantin pertama','4–5 bulan sebelum'),
+      p(1,'Fitting jas pengantin pria','4–5 bulan sebelum'),
+      p(1,'Pesan cincin pernikahan','4 bulan sebelum'),
+      p(1,'Book make-up artist (MUA) pengantin','4–5 bulan sebelum','Minta trial make-up terlebih dahulu'),
+      p(1,'Book band / musik / DJ resepsi','4–5 bulan sebelum'),
+      p(1,'Konfirmasi dekorasi & florist','3–4 bulan sebelum'),
+      p(1,'Rencanakan & book honeymoon','3–5 bulan sebelum'),
+      p(1,'Book MC / pembawa acara','3–4 bulan sebelum'),
+      p(1,'Siapkan koordinator lapangan hari H','3–4 bulan sebelum','Bisa hire atau tunjuk orang kepercayaan'),
+      // FASE 2 — 1-3 bulan sebelum
+      p(2,'Final fitting gaun pengantin wanita','1 bulan sebelum'),
+      p(2,'Final fitting jas pengantin pria','1 bulan sebelum'),
+      p(2,'Konfirmasi semua vendor (cek ulang)','1 bulan sebelum','Hubungi satu per satu: katering, foto, video, dekorasi'),
+      p(2,'Briefing MC & susun rundown final','2–3 minggu sebelum'),
+      p(2,'Pelunasan pembayaran semua vendor','1 bulan sebelum'),
+      p(2,'Konfirmasi jumlah tamu final ke katering','3 minggu sebelum'),
+      p(2,'Siapkan seating plan / denah tempat duduk tamu','2–3 minggu sebelum'),
+      p(2,'Trial make-up dengan MUA','1–2 bulan sebelum'),
+      // FASE 3 — 1-4 minggu sebelum
+      p(3,'Konfirmasi ulang semua vendor H-7','1 minggu sebelum','Pastikan semua jadwal dan lokasi benar'),
+      p(3,'Siapkan amplop & hadiah untuk tamu VIP','1 minggu sebelum'),
+      p(3,'Briefing lengkap koordinator lapangan','3–5 hari sebelum','Berikan rundown, nomor kontak semua vendor'),
+      p(3,'Gladi resik / wedding rehearsal','1–2 hari sebelum'),
+      p(3,'Siapkan emergency kit pengantin','1 hari sebelum','Jarum, benang, make-up touch up, obat-obatan, pin'),
+      p(3,'Cek dekorasi venue H-1','1 hari sebelum'),
+      p(3,'Konfirmasi kedatangan fotografer & videografer','H-1'),
+      // FASE 4 — Hari H
+      p(4,'Bangun pagi & sarapan cukup','Hari H pagi'),
+      p(4,'Sesi make-up & rias pengantin wanita','Hari H pagi — sesuai jadwal MUA'),
+      p(4,'Pengantin pria bersiap & dandanan','Hari H pagi'),
+      p(4,'Fotografer & videografer tiba di lokasi pengantin','1–2 jam sebelum akad'),
+      p(4,'Berangkat ke lokasi akad / gereja','Sesuai jadwal'),
+      p(4,'Koordinator cek dekorasi venue resepsi','2 jam sebelum resepsi'),
+      p(4,'Briefing final MC, band, katering','1 jam sebelum resepsi'),
+      p(4,'Pembayaran sisa / tips untuk vendor hari H','Hari H'),
+      p(4,'Foto bersama keluarga setelah akad','Setelah akad selesai'),
+    ],
+    birthday:[
+      p(0,'Tentukan tanggal & lokasi pesta','2–3 bulan sebelum'),
+      p(0,'Buat anggaran pesta ulang tahun','2–3 bulan sebelum'),
+      p(0,'Tentukan tema pesta','2 bulan sebelum'),
+      p(0,'Buat daftar tamu undangan','2 bulan sebelum'),
+      p(0,'Book venue / lokasi pesta','2 bulan sebelum'),
+      p(0,'Book fotografer pesta','1–2 bulan sebelum'),
+      p(1,'Desain & cetak undangan','1 bulan sebelum'),
+      p(1,'Kirim undangan ke tamu','3–4 minggu sebelum'),
+      p(1,'Pesan kue ulang tahun','3–4 minggu sebelum','Diskusikan desain dan ukuran'),
+      p(1,'Book katering / catering','3–4 minggu sebelum'),
+      p(1,'Book hiburan / entertainer / band','3–4 minggu sebelum'),
+      p(1,'Siapkan dekorasi tema','2–3 minggu sebelum'),
+      p(2,'Konfirmasi jumlah tamu ke katering','2 minggu sebelum'),
+      p(2,'Siapkan games & hadiah doorprize','1–2 minggu sebelum'),
+      p(2,'Konfirmasi semua vendor','1 minggu sebelum'),
+      p(3,'Siapkan goodie bag / souvenir tamu','3–4 hari sebelum'),
+      p(3,'Pasang dekorasi venue','H-1 atau pagi hari H'),
+      p(3,'Konfirmasi ulang semua vendor H-1','1 hari sebelum'),
+      p(4,'Setup venue & dekorasi final','Hari H pagi'),
+      p(4,'Siapkan area foto / photo booth','Hari H pagi'),
+      p(4,'Cek sound system & musik','1 jam sebelum'),
+      p(4,'Briefing MC & tim panitia','1 jam sebelum'),
+      p(4,'Pastikan kue ulang tahun sudah tiba','Sebelum tamu datang'),
+    ],
+    corporate:[
+      p(0,'Tentukan tujuan, tema & agenda acara','2–3 bulan sebelum'),
+      p(0,'Tentukan anggaran acara','2–3 bulan sebelum'),
+      p(0,'Book venue & fasilitas AV','2 bulan sebelum','Proyektor, sound system, microphone, layar'),
+      p(0,'Konfirmasi narasumber / pembicara utama','2 bulan sebelum'),
+      p(0,'Tentukan jumlah peserta target','2 bulan sebelum'),
+      p(0,'Book fotografer & videografer acara','2 bulan sebelum'),
+      p(1,'Desain & kirim undangan / registrasi','1 bulan sebelum'),
+      p(1,'Konfirmasi semua pembicara','1 bulan sebelum','Minta biodata & materi presentasi'),
+      p(1,'Book katering coffee break & makan siang','1 bulan sebelum'),
+      p(1,'Siapkan name tag, backdrop & signage','3–4 minggu sebelum'),
+      p(1,'Siapkan materi & handout peserta','2–3 minggu sebelum'),
+      p(2,'Konfirmasi jumlah peserta final','2 minggu sebelum'),
+      p(2,'Briefing MC & rundown acara','2 minggu sebelum'),
+      p(2,'Cek teknis AV & internet venue','2 minggu sebelum'),
+      p(2,'Siapkan sertifikat / plakat untuk pembicara','1 minggu sebelum'),
+      p(3,'Gladi resik teknis & presentasi','H-1'),
+      p(3,'Setup meja registrasi & bahan peserta','H-1 atau pagi hari H'),
+      p(3,'Konfirmasi ulang katering & vendor','H-1'),
+      p(4,'Setup registrasi peserta','1–2 jam sebelum mulai'),
+      p(4,'Cek teknis AV, mic, proyektor','1 jam sebelum mulai'),
+      p(4,'Briefing panitia & koordinator lapangan','1 jam sebelum mulai'),
+      p(4,'Foto & dokumentasi acara berjalan','Sepanjang acara'),
+      p(4,'Absensi peserta & distribusi materi','Saat registrasi'),
+    ],
+    gathering:[
+      p(0,'Tentukan tujuan & tanggal gathering','1–2 bulan sebelum'),
+      p(0,'Tentukan lokasi / venue','1–2 bulan sebelum'),
+      p(0,'Buat anggaran gathering','1–2 bulan sebelum'),
+      p(0,'Buat daftar peserta','1–2 bulan sebelum'),
+      p(1,'Kirim undangan & info gathering','3–4 minggu sebelum'),
+      p(1,'Konfirmasi kehadiran peserta','2–3 minggu sebelum'),
+      p(1,'Book katering / konsumsi','2–3 minggu sebelum'),
+      p(1,'Siapkan games & aktivitas','2–3 minggu sebelum'),
+      p(1,'Book fotografer (opsional)','2 minggu sebelum'),
+      p(2,'Siapkan hadiah & doorprize','1–2 minggu sebelum'),
+      p(2,'Konfirmasi jumlah peserta final ke katering','1 minggu sebelum'),
+      p(2,'Siapkan dekorasi sederhana','1 minggu sebelum'),
+      p(3,'Konfirmasi ulang semua vendor & lokasi','H-1'),
+      p(3,'Siapkan perlengkapan games','H-1'),
+      p(4,'Setup lokasi & dekorasi','Hari H pagi'),
+      p(4,'Cek konsumsi & katering sudah tiba','Sebelum tamu datang'),
+      p(4,'Briefing MC / pemandu acara','30 menit sebelum mulai'),
+      p(4,'Siapkan sound system & musik','30 menit sebelum mulai'),
+    ],
+    other:[
+      p(0,'Tentukan tujuan & konsep acara','Sesuai kebutuhan'),
+      p(0,'Buat anggaran acara','Sesuai kebutuhan'),
+      p(0,'Tentukan tanggal & lokasi','Sesuai kebutuhan'),
+      p(0,'Book venue','Sesuai kebutuhan'),
+      p(0,'Identifikasi vendor yang dibutuhkan','Sesuai kebutuhan'),
+      p(1,'Hubungi & book vendor utama','Sesuai kebutuhan'),
+      p(1,'Kirim undangan / informasi acara','Sesuai kebutuhan'),
+      p(1,'Konfirmasi jumlah peserta','Sesuai kebutuhan'),
+      p(2,'Susun rundown acara','1–2 minggu sebelum'),
+      p(2,'Briefing MC / pemandu acara','1 minggu sebelum'),
+      p(2,'Konfirmasi semua vendor','1 minggu sebelum'),
+      p(3,'Gladi resik','H-1'),
+      p(3,'Konfirmasi ulang semua vendor','H-1'),
+      p(4,'Setup venue & cek semua perlengkapan','Hari H pagi'),
+      p(4,'Briefing tim panitia & koordinator','1 jam sebelum'),
+      p(4,'Dokumentasi foto & video acara','Sepanjang acara'),
+    ]
+  };
+  return sets[type]||sets.other;
+}
+
+function defRundown(type){
+  const r=(time,dur,name,detail)=>({id:uid(),time,dur,name,detail});
+  const sets={
+    wedding:[
+      r('05:30', 30,'Bangun & Persiapan Pagi Pengantin Wanita','Di rumah pengantin wanita'),
+      r('06:00',120,'Make-Up & Rias Pengantin Wanita','MUA mulai bekerja — rambut, make-up, busana pengantin'),
+      r('06:30', 60,'Pengantin Pria Bersiap & Dandanan','Di rumah pengantin pria — dibantu keluarga'),
+      r('07:00', 30,'Fotografer & Videografer Tiba','Dokumentasi persiapan (getting ready) pengantin'),
+      r('07:30', 30,'Sesi Foto Getting Ready Pengantin Wanita','Fotografer dokumentasi proses rias'),
+      r('08:00', 30,'Sesi Foto Getting Ready Pengantin Pria','Fotografer dokumentasi pengantin pria'),
+      r('08:30', 30,'Koordinator Cek Venue Resepsi','Pastikan dekorasi, katering, sound system siap'),
+      r('09:00', 60,'Akad Nikah / Misa Kawin','Igreja Motael / lokasi akad — keluarga inti hadir'),
+      r('09:00', 90,'Prosesi Gereja / Akad Nikah Lengkap','Pemberkatan, ijab kabul, pertukaran cincin'),
+      r('10:30', 30,'Sesi Foto Formal Pasangan Baru','Fotografer & videografer: foto resmi pengantin'),
+      r('11:00', 30,'Sesi Foto Keluarga Inti Pengantin','Foto bersama keluarga inti kedua pihak'),
+      r('11:30', 30,'Perjalanan Konvoi ke Venue Resepsi','Kendaraan dekorasi, koordinator pimpin konvoi'),
+      r('12:00', 30,'Tamu Berdatangan & Registrasi','Panitia registrasi di pintu masuk, welcome drink'),
+      r('12:30', 15,'Pengantin Tiba di Venue','Disambut dengan musik, foto kedatangan'),
+      r('12:45', 15,'Pembukaan Resepsi oleh MC','MC membuka acara, sambutan selamat datang'),
+      r('13:00', 15,'Sambutan Keluarga Pengantin Pria','Perwakilan keluarga pria menyampaikan sambutan'),
+      r('13:15', 15,'Sambutan Keluarga Pengantin Wanita','Perwakilan keluarga wanita menyampaikan sambutan'),
+      r('13:30', 15,'Doa Bersama','Dipimpin tokoh agama atau tetua adat'),
+      r('13:45', 75,'Makan Siang & Hiburan Musik','Katering terbuka untuk semua tamu, band / DJ tampil'),
+      r('15:00', 30,'Prosesi Pemotongan Kue Pengantin','Fotografer siap, seluruh tamu perhatikan'),
+      r('15:30', 60,'Sesi Foto Pengantin Bersama Tamu','Tamu bergantian foto bersama pengantin di photo corner'),
+      r('16:30', 30,'Hiburan Tambahan / Persembahan','Lagu khusus, tarian, atau persembahan keluarga'),
+      r('17:00', 20,'Ucapan Terima Kasih & Penutupan','MC menutup, pengantin ucapkan terima kasih'),
+      r('17:20', 40,'Tamu Pamit, Pengantin Berdiri di Pintu','Berjabat tangan, foto dengan tamu yang pulang'),
+      r('18:00', 60,'Beres-beres Venue','Koordinator pimpin, semua vendor selesaikan tugas'),
+    ],
+    birthday:[
+      r('13:00', 60,'Persiapan & Dekorasi Venue','Tim panitia setup dekorasi, balon, backdrop, meja'),
+      r('14:00', 30,'Sound Check & Cek Teknis','Cek microphone, musik, lighting'),
+      r('14:30', 30,'Briefing Tim Panitia & MC','Koordinasi final rundown acara'),
+      r('15:00', 30,'Tamu Berdatangan & Registrasi','Registrasi tamu, welcome snack, foto di photo booth'),
+      r('15:30', 15,'Pembukaan Acara oleh MC','MC sambut tamu, perkenalan tema pesta'),
+      r('15:45', 15,'Kejutan Masuknya Bintang Pesta','Tamu bernyanyi "Happy Birthday" bersama'),
+      r('16:00', 20,'Tiup Lilin & Potong Kue','Fotografer siap, semua tamu berkumpul'),
+      r('16:20', 20,'Sambutan & Ucapan Bintang Pesta','Ucapan terima kasih kepada tamu'),
+      r('16:40', 50,'Makan Bersama & Hiburan','Katering terbuka, musik / hiburan santai'),
+      r('17:30', 45,'Games Seru & Doorprize','MC pimpin permainan, pembagian hadiah doorprize'),
+      r('18:15', 15,'Penyerahan Kado & Salam Perpisahan','Foto bersama, tamu berpamitan'),
+      r('18:30', 30,'Penutupan & Foto Bersama Final','Foto grup besar seluruh peserta'),
+    ],
+    corporate:[
+      r('07:30', 30,'Persiapan Panitia & Setup Venue','Cek AV, proyektor, mic, backdrop, meja registrasi'),
+      r('08:00', 60,'Registrasi Peserta','Meja registrasi, name tag, bahan peserta, welcome coffee'),
+      r('09:00', 20,'Pembukaan Resmi & Sambutan','Direktur / Pimpinan membuka acara'),
+      r('09:20', 10,'Sambutan MC & Perkenalan Agenda','MC jelaskan susunan acara'),
+      r('09:30', 90,'Sesi Materi 1 — Presentasi Narasumber Utama','Narasumber utama, tanya jawab 20 menit'),
+      r('11:00', 20,'Coffee Break & Networking','Snack, kopi, teh — kesempatan networking'),
+      r('11:20', 90,'Sesi Materi 2 — Narasumber Kedua','Sesi presentasi & diskusi interaktif'),
+      r('12:50', 70,'Istirahat & Makan Siang','Katering buffet, networking bebas'),
+      r('14:00', 90,'Workshop / Diskusi Kelompok','Dibagi kelompok, fasilitator pandu diskusi'),
+      r('15:30', 30,'Presentasi Hasil Diskusi Kelompok','Perwakilan tiap kelompok presentasi'),
+      r('16:00', 20,'Sesi Tanya Jawab & Evaluasi','Moderator pimpin Q&A dengan narasumber'),
+      r('16:20', 20,'Penyerahan Sertifikat & Plakat','Penyerahan kepada narasumber & peserta terpilih'),
+      r('16:40', 20,'Penutupan Resmi & Foto Bersama','Sambutan penutup, foto grup peserta'),
+    ],
+    gathering:[
+      r('08:30', 30,'Panitia Tiba & Setup Lokasi','Dekorasi, perlengkapan games, sound system'),
+      r('09:00', 45,'Peserta Berdatangan & Registrasi','Absensi, name tag, welcome snack'),
+      r('09:45', 15,'Pembukaan & Sambutan','MC buka acara, perkenalan tujuan gathering'),
+      r('10:00', 30,'Ice Breaking & Perkenalan','Games perkenalan, cairkan suasana'),
+      r('10:30', 90,'Games Seru & Kompetisi Tim','Berbagai permainan tim, fotografi dokumentasi'),
+      r('12:00', 60,'Makan Siang Bersama','BBQ / katering, makan santai bersama'),
+      r('13:00', 60,'Games Lanjutan & Tantangan Tim','Babak final games, adu tim'),
+      r('14:00', 30,'Pengumuman Pemenang & Doorprize','Pembagian hadiah, doorprize untuk semua'),
+      r('14:30', 30,'Sesi Foto Bersama & Bebas','Foto grup, sesi foto bebas per kelompok'),
+      r('15:00', 30,'Penutupan & Evaluasi Singkat','Sambutan penutup, kesan pesan peserta'),
+    ],
+    other:[
+      r('08:00', 30,'Persiapan Venue & Setup Panitia','Panitia siapkan semua perlengkapan'),
+      r('08:30', 30,'Peserta / Tamu Berdatangan','Registrasi dan penyambutan'),
+      r('09:00', 15,'Pembukaan Acara','MC / pemandu membuka acara'),
+      r('09:15',120,'Acara Inti / Utama','Sesuai agenda yang telah disiapkan'),
+      r('11:15', 20,'Istirahat & Refreshment','Coffee break / snack'),
+      r('11:35', 60,'Sesi Lanjutan','Kelanjutan acara inti'),
+      r('12:35', 15,'Penutupan & Ucapan Terima Kasih','MC menutup, foto bersama'),
+      r('12:50', 10,'Foto Bersama Final','Dokumentasi kenangan'),
+    ]
+  };
+  return sets[type]||sets.other;
+}
+
+// ═══════════════════════════════
+// HOME
+// ═══════════════════════════════
+function renderHome(){
+  const evs=db.events;
+  const today=new Date(); today.setHours(0,0,0,0);
+  const m=today.getMonth(), y=today.getFullYear();
+  $('hs-total').textContent=evs.length;
+  $('hs-month').textContent=evs.filter(e=>{if(!e.date)return false;const d=new Date(e.date+'T00:00:00');return d.getMonth()===m&&d.getFullYear()===y;}).length;
+  $('hs-upcoming').textContent=evs.filter(e=>!e.date||new Date(e.date+'T00:00:00')>=today).length;
+  $('hs-done').textContent=evs.filter(e=>e.date&&new Date(e.date+'T00:00:00')<today).length;
+  const search=($('ev-search').value||'').toLowerCase();
+  const typeF=$('ev-type-f').value;
+  const sort=$('ev-sort').value;
+  let list=[...evs];
+  if(search) list=list.filter(e=>e.name.toLowerCase().includes(search)||(e.client||'').toLowerCase().includes(search));
+  if(typeF) list=list.filter(e=>e.type===typeF);
+  if(sort==='date-asc') list.sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  else if(sort==='date-desc') list.sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  else list.sort((a,b)=>a.name.localeCompare(b.name));
+  const grid=$('ev-grid');
+  if(!list.length){grid.innerHTML='<div class="empty" style="grid-column:1/-1;"><div class="empty-ic">📋</div>Belum ada event. Klik "+ Buat Event Baru" untuk memulai.</div>';return;}
+  grid.innerHTML=list.map(ev=>{
+    const done=(ev.tasks||[]).filter(t=>t.done).length;
+    const tot=(ev.tasks||[]).length;
+    const confV=(ev.vendors||[]).filter(v=>v.status==='confirmed').length;
+    return`<div class="ev-card ${ev.type||'other'}" onclick="openEvent('${ev.id}')">
+      <div class="ev-type ${ev.type||'other'}">${EMOJIS[ev.type]||'📋'} ${LABELS[ev.type]||'Lainnya'}</div>
+      <div class="ev-name">${ev.name}</div>
+      <div class="ev-date">${ev.date?fmtDate(ev.date):'Tanggal belum diatur'}${ev.venue?' · '+ev.venue:''}</div>
+      <div class="ev-meta"><span>✅ ${done}/${tot}</span><span>🤝 ${confV} vendor</span>${ev.client?'<span>👤 '+ev.client+'</span>':''}</div>
+      <div class="ev-acts" onclick="event.stopPropagation()">
+        <button class="btn btn-red btn-sm" onclick="openEvent('${ev.id}')">Buka</button>
+        <button class="btn btn-ghost btn-sm" onclick="editEv('${ev.id}')">Edit</button>
+        <button class="xbtn" onclick="delEv('${ev.id}')">Hapus</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════
+// EVENT CRUD
+// ═══════════════════════════════
+function openNewEvent(){
+  $('ev-modal-t').textContent='Buat Event Baru';
+  $('ne-save-btn').textContent='Simpan Event';
+  $('ne-edit-id').value='';
+  ['ne-name','ne-venue','ne-client','ne-contact','ne-notes'].forEach(id=>$(id).value='');
+  $('ne-guests').value=''; $('ne-budget').value='';
+  $('ne-date').value=''; $('ne-time').value='10:00';
+  $('ne-type').value='wedding';
+  openOv('ov-event');
+}
+
+function editEv(id){
+  const ev=db.events.find(e=>e.id===id); if(!ev)return;
+  $('ev-modal-t').textContent='Edit Event';
+  $('ne-save-btn').textContent='Update Event';
+  $('ne-edit-id').value=id;
+  $('ne-name').value=ev.name||''; $('ne-type').value=ev.type||'wedding';
+  $('ne-date').value=ev.date||''; $('ne-time').value=ev.time||'10:00';
+  $('ne-venue').value=ev.venue||''; $('ne-guests').value=ev.guestEst||'';
+  $('ne-budget').value=ev.budgetTotal||''; $('ne-client').value=ev.client||'';
+  $('ne-contact').value=ev.contact||''; $('ne-notes').value=ev.specialNotes||'';
+  openOv('ov-event');
+}
+
+function saveEv(){
+  const name=($('ne-name').value||'').trim();
+  if(!name){alert('Nama event harus diisi.');return;}
+  const editId=$('ne-edit-id').value;
+  if(editId){
+    const ev=db.events.find(e=>e.id===editId); if(!ev)return;
+    ev.name=name; ev.type=$('ne-type').value; ev.date=$('ne-date').value;
+    ev.time=$('ne-time').value; ev.venue=$('ne-venue').value;
+    ev.guestEst=$('ne-guests').value; ev.budgetTotal=$('ne-budget').value;
+    ev.client=$('ne-client').value; ev.contact=$('ne-contact').value;
+    ev.specialNotes=$('ne-notes').value;
+  } else {
+    const type=$('ne-type').value;
+    db.events.push({id:uid(),name,type,date:$('ne-date').value,time:$('ne-time').value,venue:$('ne-venue').value,guestEst:$('ne-guests').value,budgetTotal:$('ne-budget').value,client:$('ne-client').value,contact:$('ne-contact').value,specialNotes:$('ne-notes').value,tasks:defTasks(type),vendors:[],budget:[],guests:[],rundown:defRundown(type),notesList:[]});
+  }
+  saveDB(); closeOv('ov-event'); renderHome(); toast(editId?'Event diupdate!':'Event baru dibuat!');
+}
+
+function delEv(id){
+  const ev=db.events.find(e=>e.id===id); if(!ev)return;
+  if(!confirm('Hapus event "'+ev.name+'"? Data tidak bisa dipulihkan.'))return;
+  db.events=db.events.filter(e=>e.id!==id);
+  if(curId===id){curId=null;hideEventMenu();}
+  saveDB(); renderHome(); toast('Event dihapus.');
+}
+
+// ═══════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════
+function renderDash(){
+  const ev=curEv();
+  if(!ev){$('dash-wrap').innerHTML='<div class="empty"><div class="empty-ic">📋</div>Pilih event dari Semua Event.</div>';return;}
+  const done=(ev.tasks||[]).filter(t=>t.done).length, tot=(ev.tasks||[]).length;
+  const confV=(ev.vendors||[]).filter(v=>v.status==='confirmed').length;
+  const confG=(ev.guests||[]).filter(g=>g.status==='confirmed').reduce((a,g)=>a+(parseInt(g.count)||1),0);
+  const budT=parseFloat(ev.budgetTotal)||0;
+  const spent=(ev.budget||[]).filter(b=>b.type==='actual').reduce((a,b)=>a+(parseFloat(b.amt)||0),0);
+  const pct=budT>0?Math.round((spent/budT)*100):0;
+  let cd='';
+  if(ev.date){const diff=new Date(ev.date+'T00:00:00')-new Date();if(diff>0){const d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000);cd=`<div style="display:flex;gap:11px;margin-top:13px;"><div style="background:rgba(0,0,0,.3);border:1px solid var(--bl);border-radius:6px;padding:10px 13px;text-align:center;"><div style="font-size:22px;font-weight:700;color:var(--gold);line-height:1;">${d}</div><div style="font-size:9px;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;">Hari</div></div><div style="background:rgba(0,0,0,.3);border:1px solid var(--bl);border-radius:6px;padding:10px 13px;text-align:center;"><div style="font-size:22px;font-weight:700;color:var(--gold);line-height:1;">${h}</div><div style="font-size:9px;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;">Jam</div></div><div style="background:rgba(0,0,0,.3);border:1px solid var(--bl);border-radius:6px;padding:10px 13px;text-align:center;"><div style="font-size:22px;font-weight:700;color:var(--gold);line-height:1;">${m}</div><div style="font-size:9px;color:var(--txt3);text-transform:uppercase;letter-spacing:.1em;margin-top:3px;">Menit</div></div></div>`;}}
+  const pending=(ev.tasks||[]).filter(t=>!t.done).slice(0,5);
+  const phN=['Jauh Sebelum','Bbrp Bulan','Sebulan','Seminggu','Hari H'];
+  $('dash-wrap').innerHTML=`
+    <div style="background:var(--bg2);border:1px solid var(--bl);border-top:3px solid var(--red);border-radius:8px;padding:22px 26px;margin-bottom:18px;display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:4px;">${EMOJIS[ev.type]||'📋'} ${LABELS[ev.type]||'Event'}</div>
+        <div style="font-size:24px;font-weight:700;color:var(--txt);line-height:1.1;margin-bottom:3px;">${ev.name}</div>
+        <div style="font-size:13px;color:var(--txt2);">${ev.date?fmtDateLong(ev.date):'Tanggal belum diatur'}${ev.venue?' &nbsp;·&nbsp; '+ev.venue:''}</div>
+        ${ev.client?'<div style="font-size:12px;color:var(--txt3);margin-top:3px;">👤 '+ev.client+(ev.contact?' · '+ev.contact:'')+'</div>':''}
+        ${cd}
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="backHome()">← Semua Event</button>
+    </div>
+    <div class="sg">
+      <div class="sc"><div class="sc-l">Tugas Selesai</div><div class="sc-v">${done}/${tot}</div><div class="sc-s">checklist</div></div>
+      <div class="sc"><div class="sc-l">Vendor Konfirm</div><div class="sc-v">${confV}</div><div class="sc-s">dari ${(ev.vendors||[]).length} vendor</div></div>
+      <div class="sc"><div class="sc-l">Tamu Hadir</div><div class="sc-v">${confG}</div><div class="sc-s">konfirmasi</div></div>
+      <div class="sc"><div class="sc-l">Budget</div><div class="sc-v">${pct}%</div><div class="sc-s">${fmt$(spent)} / ${fmt$(budT)}</div></div>
+    </div>
+    <div class="orn"></div>
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+      <span style="font-size:15px;font-weight:700;">Perlu Diselesaikan</span>
+      <button class="btn btn-ghost btn-sm" onclick="showPg('checklist')">Lihat Semua →</button>
+    </div>
+    ${!pending.length?'<div class="empty" style="padding:20px;"><div class="empty-ic">✅</div>Semua tugas selesai!</div>':
+      pending.map(t=>`<div style="background:var(--bg2);border:1px solid var(--border);border-radius:7px;padding:10px 15px;margin-bottom:7px;display:flex;align-items:center;gap:11px;">
+        <input type="checkbox" ${t.done?'checked':''} style="accent-color:var(--red-l);width:15px;height:15px;cursor:pointer;flex-shrink:0;" onchange="toggleTask('${t.id}',this.checked)">
+        <div style="flex:1;"><div style="font-size:13px;">${t.name}</div>${t.due?'<div style="font-size:11px;color:var(--red-pale);margin-top:1px;">⏱ '+t.due+'</div>':''}</div>
+        <span class="tag">${phN[t.phase]||''}</span>
+      </div>`).join('')}`;
+}
+
+// ═══════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════
+const PH_NAMES=['Jauh Sebelum','Beberapa Bulan Sebelum','Sebulan Sebelum','Seminggu Sebelum','Hari H'];
+function renderCk(){
+  const ev=curEv(); if(!ev)return;
+  let html='';
+  for(let p=0;p<5;p++){
+    const items=(ev.tasks||[]).filter(t=>t.phase===p); if(!items.length)continue;
+    const done=items.filter(t=>t.done).length, pct=Math.round((done/items.length)*100);
+    html+=`<div class="ph-wrap"><div class="ph-hdr"><span class="ph-badge">FASE ${p+1}</span><span class="ph-name">${PH_NAMES[p]}</span><div class="ph-bar"><div class="ph-fill" style="width:${pct}%"></div></div><span class="ph-pct">${pct}%</span></div>
+      ${items.map(t=>`<div class="ck-row" onclick="toggleTask('${t.id}',${!t.done})">
+        <input type="checkbox" ${t.done?'checked':''} onclick="event.stopPropagation();toggleTask('${t.id}',this.checked)">
+        <div style="flex:1;"><div class="ck-lbl ${t.done?'done':''}">${t.name}</div>${t.due?'<div class="ck-due">⏱ '+t.due+'</div>':''}${t.note?'<div class="ck-note">'+t.note+'</div>':''}</div>
+        <button class="xbtn" onclick="event.stopPropagation();delTask('${t.id}')">Hapus</button>
+      </div>`).join('')}
+    </div>`;
+  }
+  $('ck-wrap').innerHTML=html||'<div class="empty"><div class="empty-ic">✅</div>Belum ada tugas.</div>';
+}
+function toggleTask(id,val){const ev=curEv();if(!ev)return;const t=(ev.tasks||[]).find(x=>x.id===id);if(t){t.done=val;saveDB();renderCk();}}
+function delTask(id){const ev=curEv();if(!ev)return;ev.tasks=(ev.tasks||[]).filter(x=>x.id!==id);saveDB();renderCk();}
+function addTask(){
+  const ev=curEv();if(!ev)return;
+  const name=($('t-name').value||'').trim();if(!name){alert('Nama tugas harus diisi.');return;}
+  if(!ev.tasks)ev.tasks=[];
+  ev.tasks.push({id:uid(),phase:parseInt($('t-phase').value),name,done:false,due:$('t-due').value,note:$('t-note').value});
+  saveDB();closeOv('ov-task');renderCk();toast('Tugas ditambahkan!');
+}
+
+// ═══════════════════════════════
+// VENDORS
+// ═══════════════════════════════
+function renderVn(){
+  const ev=curEv();if(!ev)return;
+  const search=($('vn-search').value||'').toLowerCase(), filter=$('vn-status-f').value;
+  let list=ev.vendors||[];
+  if(search)list=list.filter(v=>v.name.toLowerCase().includes(search));
+  if(filter)list=list.filter(v=>v.status===filter);
+  const sL={confirmed:'Konfirmasi',pending:'Pending',contacted:'Dihubungi'};
+  const sC={confirmed:'bg-g',pending:'bg-y',contacted:'bg-b'};
+  const tbody=$('vn-tbody');
+  if(!list.length){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;padding:26px;color:var(--txt3);">Belum ada vendor.</td></tr>';return;}
+  tbody.innerHTML=list.map(v=>`<tr>
+    <td><div style="font-weight:600;">${v.name}</div>${v.notes?'<div style="font-size:11px;color:var(--txt3);">'+(v.notes.substring(0,50))+'</div>':''}</td>
+    <td><span class="tag">${v.cat}</span></td>
+    <td style="font-size:12px;">${v.contact||'—'}</td>
+    <td style="color:var(--gold);font-weight:600;">${v.price?fmt$(v.price):'—'}</td>
+    <td><span class="bdg ${sC[v.status]||'bg-y'}" onclick="cycleVn('${v.id}')" style="cursor:pointer;">${sL[v.status]||v.status}</span></td>
+    <td><button class="xbtn" onclick="delVn('${v.id}')">Hapus</button></td>
+  </tr>`).join('');
+}
+function addVn(){
+  const ev=curEv();if(!ev)return;
+  const name=($('v-name').value||'').trim();if(!name){alert('Nama vendor harus diisi.');return;}
+  if(!ev.vendors)ev.vendors=[];
+  ev.vendors.push({id:uid(),name,cat:$('v-cat').value,status:$('v-status').value,contact:$('v-contact').value,price:$('v-price').value,notes:$('v-notes').value});
+  saveDB();closeOv('ov-vendor');renderVn();toast('Vendor ditambahkan!');
+}
+function cycleVn(id){const ev=curEv();if(!ev)return;const v=(ev.vendors||[]).find(x=>x.id===id);if(!v)return;const s=['contacted','pending','confirmed'];v.status=s[(s.indexOf(v.status)+1)%s.length];saveDB();renderVn();}
+function delVn(id){const ev=curEv();if(!ev)return;if(!confirm('Hapus vendor ini?'))return;ev.vendors=(ev.vendors||[]).filter(x=>x.id!==id);saveDB();renderVn();}
+
+// ═══════════════════════════════
+// BUDGET
+// ═══════════════════════════════
+function renderBd(){
+  const ev=curEv();if(!ev)return;
+  const total=parseFloat(ev.budgetTotal)||0;
+  const spent=(ev.budget||[]).filter(b=>b.type==='actual').reduce((a,b)=>a+(parseFloat(b.amt)||0),0);
+  const left=total-spent, pct=total>0?Math.min(Math.round((spent/total)*100),100):0;
+  $('b-total').textContent=fmt$(total); $('b-spent').textContent=fmt$(spent); $('b-left').textContent=fmt$(left);
+  $('b-pct').textContent=pct+'%';
+  const bar=$('b-bar'); bar.style.width=pct+'%'; bar.className='bb-fill'+(pct>90?' over':pct<50?' good':'');
+  const el=$('b-list');
+  if(!(ev.budget||[]).length){el.innerHTML='<div class="empty" style="padding:18px;"><div class="empty-ic">💳</div>Belum ada pengeluaran.</div>';return;}
+  el.innerHTML=(ev.budget||[]).map(b=>`<div class="brow">
+    <div><div style="font-size:13px;font-weight:500;">${b.desc}</div><div style="font-size:11px;color:var(--txt3);">${b.cat}${b.date?' · '+fmtDate(b.date):''} · ${b.type==='actual'?'Dibayar':'Estimasi'}</div></div>
+    <div style="display:flex;align-items:center;gap:9px;"><span style="font-size:13px;font-weight:600;color:var(--gold);">${fmt$(b.amt)}</span><button class="xbtn" onclick="delBd('${b.id}')">✕</button></div>
+  </div>`).join('');
+}
+function addBd(){
+  const ev=curEv();if(!ev)return;
+  const desc=($('bd-desc').value||'').trim();if(!desc){alert('Deskripsi harus diisi.');return;}
+  if(!ev.budget)ev.budget=[];
+  ev.budget.push({id:uid(),desc,cat:$('bd-cat').value,amt:$('bd-amt').value,date:$('bd-date').value,type:$('bd-type').value});
+  saveDB();closeOv('ov-budget');renderBd();toast('Pengeluaran tercatat!');
+}
+function delBd(id){const ev=curEv();if(!ev)return;ev.budget=(ev.budget||[]).filter(x=>x.id!==id);saveDB();renderBd();}
+
+// ═══════════════════════════════
+// GUESTS
+// ═══════════════════════════════
+function renderGs(){
+  const ev=curEv();if(!ev)return;
+  const search=($('gs-search').value||'').toLowerCase(), filter=$('gs-status-f').value;
+  let list=ev.guests||[];
+  if(search)list=list.filter(g=>g.name.toLowerCase().includes(search));
+  if(filter)list=list.filter(g=>g.status===filter);
+  const total=(ev.guests||[]).reduce((a,g)=>a+(parseInt(g.count)||1),0);
+  const conf=(ev.guests||[]).filter(g=>g.status==='confirmed').reduce((a,g)=>a+(parseInt(g.count)||1),0);
+  const pend=(ev.guests||[]).filter(g=>g.status==='pending').reduce((a,g)=>a+(parseInt(g.count)||1),0);
+  $('g-total').textContent=total; $('g-conf').textContent=conf; $('g-pend').textContent=pend;
+  const sL={confirmed:'Hadir',pending:'Pending',declined:'Tidak Hadir'};
+  const sC={confirmed:'bg-g',pending:'bg-y',declined:'bg-r'};
+  const tbody=$('gs-tbody');
+  if(!list.length){tbody.innerHTML='<tr><td colspan="7" style="text-align:center;padding:26px;color:var(--txt3);">Belum ada data tamu.</td></tr>';return;}
+  tbody.innerHTML=list.map(g=>`<tr>
+    <td><div style="font-weight:600;">${g.name}</div>${g.note?'<div style="font-size:11px;color:var(--txt3);">'+g.note+'</div>':''}</td>
+    <td style="font-size:12px;">${g.side||'—'}</td>
+    <td style="font-size:12px;">${g.contact||'—'}</td>
+    <td style="text-align:center;font-weight:600;color:var(--gold);">${g.count||1}</td>
+    <td><span class="bdg ${sC[g.status]||'bg-y'}" onclick="cycleGs('${g.id}')" style="cursor:pointer;">${sL[g.status]||g.status}</span></td>
+    <td><button class="btn btn-ghost btn-sm" onclick="showQR('${g.id}')" style="font-size:11px;padding:4px 9px;">QR</button></td>
+    <td><button class="xbtn" onclick="delGs('${g.id}')">Hapus</button></td>
+  </tr>`).join('');
+}
+function addGs(){
+  const ev=curEv();if(!ev)return;
+  const name=($('g-name').value||'').trim();if(!name){alert('Nama tamu harus diisi.');return;}
+  if(!ev.guests)ev.guests=[];
+  ev.guests.push({id:uid(),name,side:$('g-side').value,count:parseInt($('g-count').value)||1,contact:$('g-contact').value,status:$('g-status').value,note:$('g-note').value});
+  saveDB();closeOv('ov-guest');renderGs();toast('Tamu ditambahkan!');
+}
+function cycleGs(id){const ev=curEv();if(!ev)return;const g=(ev.guests||[]).find(x=>x.id===id);if(!g)return;const s=['pending','confirmed','declined'];g.status=s[(s.indexOf(g.status)+1)%s.length];saveDB();renderGs();}
+function delGs(id){const ev=curEv();if(!ev)return;ev.guests=(ev.guests||[]).filter(x=>x.id!==id);saveDB();renderGs();}
+
+// ═══════════════════════════════
+// QR CODE
+// ═══════════════════════════════
+
+// Build QR payload — structured JSON, easy to extend
+function buildQRPayload(guest, event){
+  return JSON.stringify({
+    v: 1,                          // versi format — mudah upgrade nanti
+    gid: guest.id,                 // guest ID unik
+    evid: event.id,                // event ID
+    name: guest.name,
+    side: guest.side || '',
+    count: guest.count || 1,
+    contact: guest.contact || '',
+    status: guest.status || 'pending',
+    event: event.name,
+    date: event.date || '',
+    venue: event.venue || '',
+    note: guest.note || ''
+  });
+}
+
+let _qrInstance = null; // track instance to avoid double-render
+
+function showQR(guestId){
+  const ev = curEv(); if(!ev) return;
+  const g = (ev.guests||[]).find(x => x.id === guestId);
+  if(!g){ toast('Tamu tidak ditemukan.'); return; }
+
+  // Set modal content
+  $('qr-modal-title').textContent = 'QR Code — ' + g.name;
+  $('qr-name').textContent = g.name;
+  const sL = {confirmed:'Hadir ✅', pending:'Pending ⏳', declined:'Tidak Hadir ❌'};
+  $('qr-meta').innerHTML =
+    (g.side ? '👥 ' + g.side + '<br>' : '') +
+    '👤 ' + (g.count||1) + ' orang' +
+    (g.contact ? '&nbsp;&nbsp;·&nbsp;&nbsp;📞 ' + g.contact : '') + '<br>' +
+    (sL[g.status]||g.status);
+
+  const payload = buildQRPayload(g, ev);
+  $('qr-txt').textContent = 'ID: ' + g.id;
+
+  // Clear previous QR
+  const wrap = $('qr-canvas');
+  wrap.innerHTML = '';
+  _qrInstance = null;
+
+  // Generate new QR
+  try {
+    _qrInstance = new QRCode(wrap, {
+      text: payload,
+      width: 200,
+      height: 200,
+      colorDark: '#000000',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  } catch(e) {
+    wrap.innerHTML = '<div style="color:#FF8080;font-size:12px;padding:20px;">Gagal generate QR. Pastikan internet aktif saat pertama load.</div>';
+  }
+
+  openOv('ov-qr');
+}
+
+function downloadQR(){
+  const wrap = $('qr-canvas');
+  const img = wrap.querySelector('img') || wrap.querySelector('canvas');
+  if(!img){ toast('QR belum siap.'); return; }
+  let src = '';
+  if(img.tagName === 'CANVAS'){
+    src = img.toDataURL('image/png');
+  } else {
+    src = img.src;
+  }
+  const name = ($('qr-name').textContent||'tamu').replace(/\s+/g,'-').toLowerCase();
+  const a = document.createElement('a');
+  a.href = src;
+  a.download = 'qr-' + name + '.png';
+  a.click();
+  toast('QR berhasil didownload!');
+}
+
+function printSingleQR(){
+  const ev = curEv(); if(!ev) return;
+  const name = $('qr-name').textContent || 'Tamu';
+  const meta = $('qr-meta').innerHTML || '';
+  const wrap = $('qr-canvas');
+  const img = wrap.querySelector('img') || wrap.querySelector('canvas');
+  if(!img){ toast('QR belum siap.'); return; }
+  let src = img.tagName === 'CANVAS' ? img.toDataURL('image/png') : img.src;
+
+  const html = buildQRPrintHTML([{name, meta, src, event: ev.name, date: fmtDate(ev.date||''), venue: ev.venue||''}]);
+  const win = window.open('','_blank','width=500,height=700');
+  if(!win){ alert('Pop-up diblokir. Izinkan pop-up untuk mencetak.'); return; }
+  win.document.open(); win.document.write(html); win.document.close();
+  win.onload = () => { win.focus(); win.print(); };
+}
+
+function printAllQR(){
+  const ev = curEv(); if(!ev) return;
+  const guests = ev.guests || [];
+  if(!guests.length){ toast('Belum ada tamu.'); return; }
+
+  // Generate all QR data URLs sequentially using canvas
+  const items = [];
+  let processed = 0;
+
+  function generateNext(i){
+    if(i >= guests.length){
+      // All done — open print window
+      const html = buildQRPrintHTML(items);
+      const win = window.open('','_blank','width=900,height=700');
+      if(!win){ alert('Pop-up diblokir. Izinkan pop-up untuk mencetak.'); return; }
+      win.document.open(); win.document.write(html); win.document.close();
+      win.onload = () => { win.focus(); win.print(); };
+      return;
+    }
+    const g = guests[i];
+    const payload = buildQRPayload(g, ev);
+    const tempDiv = document.createElement('div');
+    tempDiv.style.cssText = 'position:absolute;left:-9999px;top:-9999px;';
+    document.body.appendChild(tempDiv);
+    try {
+      const qr = new QRCode(tempDiv, {
+        text: payload, width: 160, height: 160,
+        colorDark: '#000000', colorLight: '#ffffff',
+        correctLevel: QRCode.CorrectLevel.M
+      });
+      setTimeout(() => {
+        const cvs = tempDiv.querySelector('canvas');
+        const imgEl = tempDiv.querySelector('img');
+        const src = cvs ? cvs.toDataURL('image/png') : (imgEl ? imgEl.src : '');
+        const sL = {confirmed:'Hadir ✅', pending:'Pending ⏳', declined:'Tidak Hadir ❌'};
+        items.push({
+          name: g.name,
+          meta: (g.side?g.side+' · ':'') + (g.count||1)+' orang' + (g.contact?' · '+g.contact:'') + ' · ' + (sL[g.status]||g.status),
+          src,
+          event: ev.name,
+          date: fmtDate(ev.date||''),
+          venue: ev.venue||''
         });
+        document.body.removeChild(tempDiv);
+        generateNext(i + 1);
+      }, 150);
+    } catch(e) {
+      document.body.removeChild(tempDiv);
+      generateNext(i + 1);
+    }
+  }
 
-        // Check security on load, DO NOT INIT APP YET
-        window.addEventListener('DOMContentLoaded', () => {
-            checkSecurityStatus();
-        });
+  toast('Menyiapkan ' + guests.length + ' QR code...');
+  generateNext(0);
+}
 
-        // Initialize App only after Unlocked
-        function initApp() {
-            lucide.createIcons();
-            loadStateFromStorage();
-            updateOnlineStatus();
-            setupResponsiveViews();
-            updateUI();
-            
-            if (state.messages.length === 0) {
-                state.messages.push({
-                    sender: 'bot',
-                    text: "Bem-vindu ba Despezas Diaria Premium. Hakerek de'it ita-boot nia gastu ohin, ezemplu: 'Sosa hahán $15', no ha'u sei organiza hotu automatikamente.",
-                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
-                });
-                saveStateToStorage();
-                renderMessages();
-            }
+function buildQRPrintHTML(items){
+  const cards = items.map(item => `
+    <div class="qr-card">
+      <div class="qr-ev">${item.event}${item.date?' · '+item.date:''}</div>
+      ${item.src ? '<img src="'+item.src+'" class="qr-img" alt="QR">' : '<div class="qr-img" style="background:#eee;display:flex;align-items:center;justify-content:center;font-size:11px;color:#999;">QR Error</div>'}
+      <div class="qr-n">${item.name}</div>
+      <div class="qr-m">${item.meta}</div>
+      ${item.venue?'<div class="qr-v">📍 '+item.venue+'</div>':''}
+    </div>
+  `).join('');
 
-            window.addEventListener('online', updateOnlineStatus);
-            window.addEventListener('offline', updateOnlineStatus);
-        }
+  return `<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8">
+  <title>QR Code Tamu — TaisEvent</title>
+  <style>
+    @page { margin: 12mm; }
+    body { font-family: Arial, sans-serif; margin: 0; background: #fff; }
+    h1 { font-size: 16px; color: #7A1515; margin: 0 0 16px; }
+    .grid { display: flex; flex-wrap: wrap; gap: 12px; }
+    .qr-card {
+      border: 1.5px solid #DDD;
+      border-radius: 8px;
+      padding: 14px 12px;
+      width: 160px;
+      text-align: center;
+      page-break-inside: avoid;
+      background: #fff;
+    }
+    .qr-ev { font-size: 8px; color: #999; margin-bottom: 8px; line-height: 1.3; }
+    .qr-img { width: 140px; height: 140px; margin: 0 auto 10px; display: block; }
+    .qr-n { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 4px; }
+    .qr-m { font-size: 10px; color: #555; line-height: 1.4; }
+    .qr-v { font-size: 9px; color: #888; margin-top: 4px; }
+    .foot { margin-top: 20px; font-size: 10px; color: #CCC; border-top: 1px solid #EEE; padding-top: 8px; }
+  </style>
+  </head><body>
+  <h1>QR Code Tamu · TaisEvent</h1>
+  <div class="grid">${cards}</div>
+  <div class="foot">Generated by TaisEvent · Event Management Timor-Leste</div>
+  </body></html>`;
+}
 
-        function saveStateToStorage() {
-            localStorage.setItem('despezas_diaria_state', JSON.stringify({ messages: state.messages, transactions: state.transactions }));
-        }
+// ═══════════════════════════════
+// RUNDOWN
+// ═══════════════════════════════
+function renderRd(){
+  const ev=curEv();if(!ev)return;
+  const items=[...(ev.rundown||[])].sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const el=$('rd-wrap');
+  if(!items.length){el.innerHTML='<div class="empty"><div class="empty-ic">🕐</div>Belum ada rundown.</div>';return;}
+  const now=new Date(), nowM=now.getHours()*60+now.getMinutes();
+  el.innerHTML=items.map(item=>{
+    const [h,m]=(item.time||'0:0').split(':').map(Number);
+    const start=h*60+m, end=start+(parseInt(item.dur)||0);
+    const isCur=nowM>=start&&nowM<end;
+    return`<div class="rdi ${isCur?'now':''}">
+      <div class="rd-dot"></div>
+      <div class="rd-t">${item.time}</div>
+      <div class="rd-b"><div class="rd-n">${item.name}</div>${item.detail?'<div class="rd-d">'+item.detail+'</div>':''}</div>
+      ${item.dur?'<div class="rd-dur">⏱ '+item.dur+' mnt</div>':''}
+      <button class="xbtn" onclick="delRd('${item.id}')">✕</button>
+    </div>`;
+  }).join('');
+}
+function addRd(){
+  const ev=curEv();if(!ev)return;
+  const name=($('r-name').value||'').trim();if(!name){alert('Nama sesi harus diisi.');return;}
+  if(!ev.rundown)ev.rundown=[];
+  ev.rundown.push({id:uid(),time:$('r-time').value,dur:$('r-dur').value,name,detail:$('r-detail').value});
+  saveDB();closeOv('ov-rundown');renderRd();toast('Sesi ditambahkan!');
+}
+function delRd(id){const ev=curEv();if(!ev)return;ev.rundown=(ev.rundown||[]).filter(x=>x.id!==id);saveDB();renderRd();}
 
-        function loadStateFromStorage() {
-            const saved = localStorage.getItem('despezas_diaria_state');
-            if (saved) {
-                const parsed = JSON.parse(saved);
-                state.messages = parsed.messages || []; state.transactions = parsed.transactions || [];
-            }
-        }
+function printRundown(){
+  const ev=curEv();if(!ev)return;
+  const items=[...(ev.rundown||[])].sort((a,b)=>(a.time||'').localeCompare(b.time||''));
+  const rows=items.map(r=>`<tr><td style="padding:8px 13px;font-weight:700;font-size:14px;color:#7A1515;white-space:nowrap;">${r.time}</td><td style="padding:8px 13px;font-weight:600;">${r.name}</td><td style="padding:8px 13px;font-size:13px;color:#555;">${r.detail||''}</td><td style="padding:8px 13px;font-size:12px;color:#888;">${r.dur?r.dur+' mnt':''}</td></tr>`).join('');
+  const html=`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>Rundown — ${ev.name}</title><style>body{font-family:Arial,sans-serif;color:#111;padding:34px;max-width:760px;margin:0 auto;}h1{color:#7A1515;font-size:22px;margin:0 0 4px;}.sub{color:#555;font-size:13px;margin-bottom:22px;}table{width:100%;border-collapse:collapse;}thead th{background:#7A1515;color:#fff;padding:8px 13px;text-align:left;font-size:11px;letter-spacing:.08em;}tbody tr:nth-child(even) td{background:#F8F4F0;}tbody tr td{border-bottom:1px solid #EEE;}.foot{margin-top:18px;font-size:11px;color:#999;border-top:1px solid #DDD;padding-top:11px;}</style></head><body><h1>${ev.name}</h1><div class="sub">${EMOJIS[ev.type]||''} ${LABELS[ev.type]||'Event'} &nbsp;·&nbsp; ${ev.date?fmtDateLong(ev.date):''}${ev.venue?' &nbsp;·&nbsp; '+ev.venue:''}</div><table><thead><tr><th>WAKTU</th><th>ACARA</th><th>DETAIL / PIC</th><th>DURASI</th></tr></thead><tbody>${rows}</tbody></table><div class="foot">TaisEvent · Event Management Timor-Leste</div></body></html>`;
+  const win=window.open('','_blank','width=860,height=680');
+  if(!win){alert('Pop-up diblokir. Izinkan pop-up untuk mencetak.');return;}
+  win.document.open();win.document.write(html);win.document.close();
+  win.onload=function(){win.focus();win.print();};
+}
 
-        function updateOnlineStatus() {
-            state.isOnline = navigator.onLine;
-            const statusDot = document.getElementById('status-dot');
-            const statusText = document.getElementById('status-text');
-            if(statusDot && statusText) {
-                if (state.isOnline) {
-                    statusDot.className = "w-1.5 h-1.5 bg-emerald-500 rounded-full mr-1.5 shadow-[0_0_8px_rgba(16,185,129,0.5)]";
-                    statusText.textContent = "Konektadu ba AI";
-                } else {
-                    statusDot.className = "w-1.5 h-1.5 bg-amber-500 rounded-full mr-1.5";
-                    statusText.textContent = "Modu Offline (Salva Lokál)";
-                }
-            }
-        }
+// ═══════════════════════════════
+// NOTES
+// ═══════════════════════════════
+function renderNts(){
+  const ev=curEv();if(!ev)return;
+  const el=$('notes-wrap'), notes=ev.notesList||[];
+  if(!notes.length){el.innerHTML='<div class="empty"><div class="empty-ic">📝</div>Belum ada catatan.</div>';return;}
+  el.innerHTML=notes.map(n=>`<div class="nc">
+    <div style="flex:1;"><div class="nc-cat">${n.cat}</div><div class="nc-t">${n.title}</div><div class="nc-b">${(n.text||'').replace(/\n/g,'<br>')}</div></div>
+    <button class="xbtn" onclick="delNt('${n.id}')">✕</button>
+  </div>`).join('');
+}
+function addNt(){
+  const ev=curEv();if(!ev)return;
+  const title=($('n-title').value||'').trim(), text=($('n-text').value||'').trim();
+  if(!title||!text){alert('Judul dan isi catatan harus diisi.');return;}
+  if(!ev.notesList)ev.notesList=[];
+  ev.notesList.unshift({id:uid(),title,text,cat:$('n-cat').value});
+  saveDB();closeOv('ov-note');renderNts();toast('Catatan tersimpan!');
+}
+function delNt(id){const ev=curEv();if(!ev)return;ev.notesList=(ev.notesList||[]).filter(x=>x.id!==id);saveDB();renderNts();}
 
-        function setupResponsiveViews() {
-            if (window.innerWidth < 768) {
-                switchMobileTab('chat');
-            } else {
-                document.getElementById('tab-chat').style.display = 'flex';
-                document.getElementById('tab-dashboard').style.display = 'block';
-                document.getElementById('tab-table').style.display = 'block';
-            }
-        }
+// ═══════════════════════════════
+// EVENT LISTENERS (semua di sini, setelah DOM ready)
+// ═══════════════════════════════
+window.addEventListener('DOMContentLoaded', function(){
+  // Login
+  $('login-btn').addEventListener('click', doLogin);
+  $('inp-pass').addEventListener('keydown', e=>{ if(e.key==='Enter') doLogin(); });
+  $('inp-user').addEventListener('keydown', e=>{ if(e.key==='Enter') $('inp-pass').focus(); });
+  $('lnk-chpwd').addEventListener('click', ()=>{ openOv('ov-chpwd'); const c=getCreds(); $('cp-user').value=c.u; $('cp-pass').value=''; $('cp-pass2').value=''; $('cp-err').textContent=''; });
+  $('lnk-reset').addEventListener('click', resetAuth);
 
-        window.addEventListener('resize', () => {
-            if(localStorage.getItem('app_license_valid') === 'true') {
-                setupResponsiveViews();
-                if (trendChartInstance) trendChartInstance.resize();
-                if (categoryChartInstance) categoryChartInstance.resize();
-            }
-        });
+  // User menu
+  $('user-btn').addEventListener('click', ()=>$('umenu').classList.toggle('on'));
+  $('um-chpwd').addEventListener('click', ()=>{ $('umenu').classList.remove('on'); const c=getCreds(); $('cp-user').value=c.u; $('cp-pass').value=''; $('cp-pass2').value=''; $('cp-err').textContent=''; openOv('ov-chpwd'); });
+  $('um-logout').addEventListener('click', doLogout);
+  $('cp-save').addEventListener('click', saveCreds);
+  document.addEventListener('click', e=>{ if(!$('user-btn').contains(e.target)&&!$('umenu').contains(e.target)) $('umenu').classList.remove('on'); });
 
-        function switchMobileTab(tabName) {
-            state.currentMobileTab = tabName;
-            const tabs = ['chat', 'dashboard', 'table'];
-            tabs.forEach(t => document.getElementById(`tab-${t}`).style.display = 'none');
-            const navBtns = { chat: document.getElementById('nav-btn-chat'), dashboard: document.getElementById('nav-btn-dashboard'), table: document.getElementById('nav-btn-table') };
+  // Sidebar links
+  document.querySelectorAll('.sb-lnk').forEach(lnk=>{ lnk.addEventListener('click', ()=>showPg(lnk.dataset.pg)); });
 
-            Object.values(navBtns).forEach(btn => {
-                btn.className = "flex flex-col items-center justify-center w-16 h-12 rounded-xl text-slate-400 transition-all";
-                const icon = btn.querySelector('svg') || btn.querySelector('i');
-                if (icon) icon.classList.remove('scale-110', 'text-indigo-600');
-            });
+  // Mobile toggle
+  $('mtog').addEventListener('click', ()=>document.getElementById('sidebar').classList.toggle('open'));
 
-            document.getElementById(`tab-${tabName}`).style.display = tabName === 'chat' ? 'flex' : 'block';
-            
-            const activeBtn = navBtns[tabName];
-            activeBtn.className = "flex flex-col items-center justify-center w-16 h-12 rounded-xl text-indigo-600 transition-all";
-            const activeIcon = activeBtn.querySelector('svg') || activeBtn.querySelector('i');
-            if (activeIcon) activeIcon.classList.add('scale-110');
+  // Home
+  $('btn-new-event').addEventListener('click', openNewEvent);
+  $('ne-save-btn').addEventListener('click', saveEv);
+  $('ev-search').addEventListener('input', renderHome);
+  $('ev-type-f').addEventListener('change', renderHome);
+  $('ev-sort').addEventListener('change', renderHome);
 
-            if (tabName === 'dashboard') {
-                setTimeout(() => {
-                    if (trendChartInstance) trendChartInstance.resize();
-                    if (categoryChartInstance) categoryChartInstance.resize();
-                }, 100);
-            }
-        }
+  // Checklist
+  $('btn-add-task').addEventListener('click', ()=>{ $('t-name').value=''; $('t-due').value=''; $('t-note').value=''; $('t-phase').value='0'; openOv('ov-task'); });
+  $('t-save').addEventListener('click', addTask);
 
-        function renderMessages() {
-            const container = document.getElementById('chat-container');
-            if(!container) return;
-            container.innerHTML = '';
-            
-            state.messages.forEach(msg => {
-                const isBot = msg.sender === 'bot';
-                const wrapper = document.createElement('div');
-                wrapper.className = `flex max-w-[85%] ${isBot ? 'self-start' : 'self-end flex-row-reverse'}`;
-                
-                if (isBot) {
-                    const avatar = document.createElement('div');
-                    avatar.className = 'w-8 h-8 rounded-full bg-indigo-50 border border-indigo-100 flex items-center justify-center mr-3 mt-1 flex-shrink-0';
-                    avatar.innerHTML = '<i data-lucide="sparkles" class="w-4 h-4 text-indigo-600"></i>';
-                    wrapper.appendChild(avatar);
-                }
+  // Vendors
+  $('btn-add-vendor').addEventListener('click', ()=>{ ['v-name','v-contact','v-notes'].forEach(id=>$(id).value=''); $('v-price').value=''; $('v-cat').value='Katering'; $('v-status').value='contacted'; openOv('ov-vendor'); });
+  $('v-save').addEventListener('click', addVn);
+  $('vn-search').addEventListener('input', renderVn);
+  $('vn-status-f').addEventListener('change', renderVn);
 
-                const contentDiv = document.createElement('div');
-                contentDiv.className = `flex flex-col ${isBot ? 'items-start' : 'items-end'}`;
+  // Budget
+  $('btn-add-budget').addEventListener('click', ()=>{ $('bd-desc').value=''; $('bd-amt').value=''; $('bd-date').value=new Date().toISOString().slice(0,10); $('bd-cat').value='Katering'; $('bd-type').value='actual'; openOv('ov-budget'); });
+  $('bd-save').addEventListener('click', addBd);
 
-                const bubble = document.createElement('div');
-                bubble.className = isBot 
-                    ? 'bg-white text-slate-700 p-3.5 rounded-2xl rounded-tl-sm shadow-sm border border-slate-100 text-[14px] leading-relaxed'
-                    : 'bg-slate-900 text-white p-3.5 rounded-2xl rounded-tr-sm shadow-sm text-[14px] leading-relaxed ml-3';
-                
-                if (isBot && msg.isThinking) {
-                    bubble.innerHTML = `
-                        <div class="flex items-center space-x-1.5 h-5 px-2">
-                            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0s"></span>
-                            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span>
-                            <span class="w-1.5 h-1.5 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></span>
-                        </div>`;
-                } else {
-                    bubble.innerHTML = `<p>${msg.text}</p>`;
-                }
-                
-                const timeSpan = document.createElement('span');
-                timeSpan.className = 'text-[10px] font-medium text-slate-400 mt-1.5 px-1';
-                timeSpan.textContent = msg.time;
-                
-                contentDiv.appendChild(bubble); contentDiv.appendChild(timeSpan); wrapper.appendChild(contentDiv);
-                container.appendChild(wrapper);
-            });
-            
-            lucide.createIcons();
-            container.scrollTop = container.scrollHeight;
-        }
+  // Guests
+  $('btn-add-guest').addEventListener('click', ()=>{ ['g-name','g-side','g-contact','g-note'].forEach(id=>$(id).value=''); $('g-count').value='1'; $('g-status').value='pending'; openOv('ov-guest'); });
+  $('g-save').addEventListener('click', addGs);
+  $('gs-search').addEventListener('input', renderGs);
+  $('gs-status-f').addEventListener('change', renderGs);
+  $('btn-print-qr').addEventListener('click', printAllQR);
 
-        function getStartOfWeek(d) {
-            const date = new Date(d); const day = date.getDay(); const diff = date.getDate() - day + (day === 0 ? -6 : 1); 
-            return new Date(date.setDate(diff));
-        }
+  // Rundown
+  $('btn-add-rundown').addEventListener('click', ()=>{ $('r-name').value=''; $('r-detail').value=''; $('r-time').value='08:00'; $('r-dur').value='30'; openOv('ov-rundown'); });
+  $('r-save').addEventListener('click', addRd);
+  $('btn-print').addEventListener('click', printRundown);
 
-        function updateUI() {
-            renderMessages();
-            const tbody = document.getElementById('transactions-table-body');
-            const emptyState = document.getElementById('empty-state');
-            if(!tbody || !emptyState) return;
-            tbody.innerHTML = '';
+  // Notes
+  $('btn-add-note').addEventListener('click', ()=>{ $('n-title').value=''; $('n-text').value=''; openOv('ov-note'); });
+  $('n-save').addEventListener('click', addNt);
 
-            if (state.transactions.length === 0) {
-                emptyState.classList.remove('hidden'); emptyState.classList.add('flex');
-            } else {
-                emptyState.classList.remove('flex'); emptyState.classList.add('hidden');
-                const sorted = [...state.transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
-                sorted.forEach(t => {
-                    const row = document.createElement('tr');
-                    row.className = "hover:bg-slate-50/80 transition-colors group";
-                    const dateObj = new Date(t.date);
-                    const dateFormatted = `${dateObj.getDate().toString().padStart(2, '0')}/${(dateObj.getMonth()+1).toString().padStart(2, '0')} - ${dateObj.getHours().toString().padStart(2, '0')}:${dateObj.getMinutes().toString().padStart(2, '0')}`;
-                    row.innerHTML = `
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-slate-500">${dateFormatted}</td>
-                        <td class="px-6 py-4 font-medium text-slate-800 text-sm">${escapeHTML(t.item)}</td>
-                        <td class="px-6 py-4 whitespace-nowrap">
-                            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-semibold tracking-wide ${getCategoryBadgeClass(t.category)}">${escapeHTML(t.category)}</span>
-                        </td>
-                        <td class="px-6 py-4 whitespace-nowrap text-right font-semibold text-slate-900 text-sm">$${t.amount.toFixed(2)}</td>
-                    `;
-                    tbody.appendChild(row);
-                });
-            }
-            calculateStats();
-        }
+  // Date
+  $('tb-date').textContent=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 
-        function calculateStats() {
-            let totalToday = 0; let totalWeek = 0; let totalMonth = 0;
-            const now = new Date(); const todayStr = now.toDateString(); const currentMonth = now.getMonth(); const currentYear = now.getFullYear();
-            const startOfWeek = getStartOfWeek(now); startOfWeek.setHours(0, 0, 0, 0);
-            const endOfWeek = new Date(startOfWeek); endOfWeek.setDate(endOfWeek.getDate() + 7);
-            const dailySum = { "Mon": 0, "Tue": 0, "Wed": 0, "Thu": 0, "Fri": 0, "Sat": 0, "Sun": 0 };
-            const daysMap = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-            const categoriesCount = { "Hahán/Hemu": 0, "Transporti": 0, "Uma/Bil": 0, "Rekreasaun": 0, "Seluk-seluk": 0 };
-
-            state.transactions.forEach(t => {
-                const tDate = new Date(t.date);
-                if (tDate.toDateString() === todayStr) totalToday += t.amount;
-                if (tDate >= startOfWeek && tDate < endOfWeek) { totalWeek += t.amount; dailySum[daysMap[tDate.getDay()]] += t.amount; }
-                if (tDate.getMonth() === currentMonth && tDate.getFullYear() === currentYear) { totalMonth += t.amount; }
-                categoriesCount[t.category] = (categoriesCount[t.category] || 0) + t.amount;
-            });
-
-            document.getElementById('total-today').textContent = `$${totalToday.toFixed(2)}`;
-            document.getElementById('total-week').textContent = `$${totalWeek.toFixed(2)}`;
-            document.getElementById('total-month').textContent = `$${totalMonth.toFixed(2)}`;
-
-            let topCat = "Seidauk iha"; let maxAmt = 0;
-            for (const [cat, amt] of Object.entries(categoriesCount)) {
-                if (amt > maxAmt) { maxAmt = amt; topCat = cat; }
-            }
-            document.getElementById('top-category').textContent = topCat;
-            renderCharts(dailySum, categoriesCount);
-        }
-
-        function renderCharts(dailySum, categoriesCount) {
-            const trendCtx = document.getElementById('trendChart');
-            if (trendCtx) {
-                if (trendChartInstance) trendChartInstance.destroy();
-                const trendData = [ dailySum["Mon"], dailySum["Tue"], dailySum["Wed"], dailySum["Thu"], dailySum["Fri"], dailySum["Sat"], dailySum["Sun"] ];
-                trendChartInstance = new Chart(trendCtx, {
-                    type: 'line',
-                    data: { labels: ['Seg', 'Ter', 'Kua', 'Kin', 'Ses', 'Sáb', 'Dom'], datasets: [{ data: trendData, borderColor: '#6366f1', backgroundColor: 'rgba(99, 102, 241, 0.1)', borderWidth: 2, fill: true, tension: 0.4, pointBackgroundColor: '#ffffff', pointBorderColor: '#6366f1', pointBorderWidth: 2, pointRadius: 4, pointHoverRadius: 6 }] },
-                    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { backgroundColor: '#0f172a', titleFont: {family: 'Plus Jakarta Sans'}, bodyFont: {family: 'Plus Jakarta Sans'} }}, scales: { y: { beginAtZero: true, border: {display: false}, grid: {color: '#f1f5f9'}, ticks: { callback: v => '$' + v, font: {family: 'Plus Jakarta Sans', size: 11}, color: '#94a3b8' } }, x: { border: {display: false}, grid: {display: false}, ticks: { font: {family: 'Plus Jakarta Sans', size: 11}, color: '#94a3b8' } } } }
-                });
-            }
-
-            const catCtx = document.getElementById('categoryChart');
-            if (catCtx) {
-                if (categoryChartInstance) categoryChartInstance.destroy();
-                const categories = ["Hahán/Hemu", "Transporti", "Uma/Bil", "Rekreasaun", "Seluk-seluk"];
-                const catColors = ['#6366f1', '#0ea5e9', '#f43f5e', '#8b5cf6', '#94a3b8'];
-                const catData = categories.map(c => categoriesCount[c] || 0);
-                const hasData = catData.some(val => val > 0);
-                categoryChartInstance = new Chart(catCtx, {
-                    type: 'doughnut',
-                    data: { labels: categories, datasets: [{ data: hasData ? catData : [1], backgroundColor: hasData ? catColors : ['#f1f5f9'], borderWidth: 0, hoverOffset: 4 }] },
-                    options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, padding: 20, font: { family: 'Plus Jakarta Sans', size: 11 }, color: '#64748b' } }, tooltip: { enabled: hasData, backgroundColor: '#0f172a', bodyFont: {family: 'Plus Jakarta Sans'} } } }
-                });
-            }
-        }
-
-        function parseOffline(text) {
-            const textLower = text.toLowerCase();
-            const numMatch = text.match(/\$?(\d+(?:[.,]\d+)?)/);
-            let amount = 0;
-            if (numMatch) amount = parseFloat(numMatch[1].replace(',', '.'));
-            let item = text.replace(/\$?(\d+(?:[.,]\d+)?)/g, '').replace(/(sosa|comprar|bought|buy|gasta|gastu|dolar|dollars|\$)/gi, '').replace(/\s+/g, ' ').trim();
-            if (!item) item = "Despeza Seluk";
-            let category = "Seluk-seluk";
-            if (/(hahan|hemu|makan|minum|kopi|coffee|almoço|jantar|peixe|grog|cerveja|paun|bread|baba|supermarket|restaurante)/i.test(textLower)) category = "Hahán/Hemu";
-            else if (/(taxi|bensin|combustivel|mikrolet|microlet|bis|bus|carro|motor|ojek|grab|fuel)/i.test(textLower)) category = "Transporti";
-            else if (/(pulsa|listrik|elektrisidade|uma|aluguer|rent|internet|wifi|telkomsel|telemor|tt|bill|pln)/i.test(textLower)) category = "Uma/Bil";
-            else if (/(cinema|festa|jalan|rekreasaun|hobi|hobby|luxo|pasear|vacation|party|holiday)/i.test(textLower)) category = "Rekreasaun";
-
-            return { valid: amount > 0, item: item, amount: amount, category: category, explanation: `Rejistradu offline: **${item}** ba kategoria *${category}* folin **$${amount.toFixed(2)}**.` };
-        }
-
-        async function sendMessage() {
-            const input = document.getElementById('user-input'); const text = input.value.trim(); if (!text) return;
-            const timeNow = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
-            state.messages.push({ sender: 'user', text: text, time: timeNow }); input.value = '';
-            const thinkingIndex = state.messages.push({ sender: 'bot', isThinking: true, time: timeNow }) - 1;
-            updateUI();
-
-            try {
-                let response;
-                if (state.isOnline) { response = await queryGemini(text); } else { response = parseOffline(text); }
-                state.messages.splice(thinkingIndex, 1);
-                
-                if (response.valid && response.amount > 0) {
-                    state.transactions.push({ id: crypto.randomUUID(), date: new Date().toISOString(), item: response.item, amount: response.amount, category: response.category });
-                    state.messages.push({ sender: 'bot', text: response.explanation || `Rejistradu! **${response.item}** iha kategoria *${response.category}* folin **$${response.amount.toFixed(2)}**.`, time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
-                } else {
-                    state.messages.push({ sender: 'bot', text: response.explanation || "Deskulpa, labele deteta folin despeza nian. Favor hakerek klaru hanesan 'Sosa bee $2'.", time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
-                }
-            } catch (err) {
-                state.messages.splice(thinkingIndex, 1);
-                const recoveryResponse = parseOffline(text);
-                if (recoveryResponse.valid) {
-                    state.transactions.push({ id: crypto.randomUUID(), date: new Date().toISOString(), item: recoveryResponse.item, amount: recoveryResponse.amount, category: recoveryResponse.category });
-                    state.messages.push({ sender: 'bot', text: recoveryResponse.explanation, time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
-                } else {
-                    state.messages.push({ sender: 'bot', text: `Sistema la konsege prosesa dadus ne'e.`, time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
-                }
-            }
-            saveStateToStorage(); updateUI();
-        }
-
-        async function queryGemini(userText) {
-            const keyToUse = state.apiKey || apiKey;
-            const systemPrompt = `You are a smart financial AI assistant. Extract expense details from user input in Tetun, English, Portuguese, or Indonesian. Return ONLY valid JSON matching this schema: {"item": "Short cleaned item name in Tetun", "amount": 0.00, "category": "Hahán/Hemu" | "Transporti" | "Uma/Bil" | "Rekreasaun" | "Seluk-seluk", "valid": true, "explanation": "Brief professional confirmation in Tetun without emojis."} No markdown formatting for JSON, just raw JSON.`;
-            const payload = { contents: [{ parts: [{ text: userText }] }], systemInstruction: { parts: [{ text: systemPrompt }] }, generationConfig: { responseMimeType: "application/json", responseSchema: { type: "OBJECT", properties: { item: { type: "STRING" }, amount: { type: "NUMBER" }, category: { type: "STRING", enum: ["Hahán/Hemu", "Transporti", "Uma/Bil", "Rekreasaun", "Seluk-seluk"] }, valid: { type: "BOOLEAN" }, explanation: { type: "STRING" } }, required: ["item", "amount", "category", "valid", "explanation"] } } };
-            const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${keyToUse}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-            if (!response.ok) throw new Error("API Request Failed");
-            const jsonResult = await response.json(); return JSON.parse(jsonResult.candidates[0].content.parts[0].text);
-        }
-
-        function getCategoryBadgeClass(category) {
-            const colors = { "Hahán/Hemu": "bg-indigo-50 text-indigo-700 border border-indigo-100", "Transporti": "bg-sky-50 text-sky-700 border border-sky-100", "Uma/Bil": "bg-rose-50 text-rose-700 border border-rose-100", "Rekreasaun": "bg-purple-50 text-purple-700 border border-purple-100", "Seluk-seluk": "bg-slate-100 text-slate-700 border border-slate-200" };
-            return colors[category] || "bg-slate-100 text-slate-700 border border-slate-200";
-        }
-
-        function handleKeyPress(e) { if (e.key === 'Enter') sendMessage(); }
-
-        function toggleSettings() {
-            const modal = document.getElementById('settings-modal'); const input = document.getElementById('api-key-input');
-            if (modal.classList.contains('hidden')) {
-                input.value = localStorage.getItem('custom_gemini_api_key') || ''; modal.classList.remove('hidden'); modal.classList.add('flex');
-                setTimeout(() => modal.firstElementChild.classList.remove('scale-95'), 10);
-            } else {
-                modal.firstElementChild.classList.add('scale-95'); setTimeout(() => { modal.classList.add('hidden'); modal.classList.remove('flex'); }, 200);
-            }
-        }
-
-        function saveApiKey() {
-            const value = document.getElementById('api-key-input').value.trim();
-            if (value) { localStorage.setItem('custom_gemini_api_key', value); state.apiKey = value; showToast("API Key konfiguradu ho susesu."); } 
-            else { localStorage.removeItem('custom_gemini_api_key'); state.apiKey = apiKey; showToast("Uza fila fali konfigurasaun padraun."); }
-            toggleSettings();
-        }
-
-        function clearData() {
-            if (confirm("Hakarak hamos dadus hotu? Aksaun ne'e labele fila fali.")) {
-                state.messages = []; state.transactions = [];
-                state.messages.push({ sender: 'bot', text: "Sistem hamos ona dadus hotu. Prontu atu komesa fali rejistu foun.", time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) });
-                saveStateToStorage(); updateUI(); showToast("Dadus hamos ona.");
-            }
-        }
-
-        function showToast(msg) {
-            const toast = document.getElementById('custom-toast'); document.getElementById('toast-message').textContent = msg;
-            toast.classList.remove('hidden'); toast.classList.add('flex');
-            setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 3000);
-        }
-
-        function exportToExcel() {
-            if (state.transactions.length === 0) { showToast("La iha dadus atu esporta."); return; }
-            let csvContent = "data:text/csv;charset=utf-8,Data,Deskrisaun,Kategoria,Montante(USD)\r\n";
-            state.transactions.forEach(t => { const date = new Date(t.date).toISOString().split('T')[0]; csvContent += `"${date}","${t.item.replace(/"/g, '""')}","${t.category}",${t.amount.toFixed(2)}\r\n`; });
-            const link = document.createElement("a"); link.setAttribute("href", encodeURI(csvContent)); link.setAttribute("download", `Despezas_${new Date().toISOString().split('T')[0]}.csv`);
-            document.body.appendChild(link); link.click(); document.body.removeChild(link); showToast("Susesu esporta ba failu CSV.");
-        }
-
-        function escapeHTML(str) { return str.replace(/[&<>'"]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)); }
-    </script>
+  // Auto-login if session active
+  if(isLoggedIn()){
+    const c=getCreds();
+    migrateDB();
+    showApp(c.u);
+  }
+});
+</script>
 </body>
 </html>
